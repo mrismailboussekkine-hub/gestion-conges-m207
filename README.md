@@ -28,6 +28,13 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 | `database/` | Script SQL de création des tables |
 | `documentation/` | Cahier des charges, maquettes, MCD et MLD |
 
+## Documentation
+
+- [Plan des Sprints](documentation/Plan_des_Sprints.md) : qui fait quoi et dans quelle branche
+- [Guide Git](documentation/Guide_Git.md) : comment envoyer son travail
+- [Cahier des charges](documentation/Cahier_des_charges_Gestion_Conges.pdf)
+- [Maquettes](documentation/Maquettes_Gestion_Conges.pdf)
+
 ## Équipe
 
 | Membre | Rôle |
