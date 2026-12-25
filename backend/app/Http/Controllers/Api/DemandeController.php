@@ -198,18 +198,22 @@ class DemandeController extends Controller
     {
         $data = $request->validate([
             'id_type' => ['required', 'exists:type_conge,id_type'],
-            'date_debut' => ['required', 'date_format:Y-m-d', 'after:2000-01-01'],
-            'date_fin' => ['required', 'date_format:Y-m-d', 'after_or_equal:date_debut'],
+            'date_debut' => ['bail', 'required', 'date_format:Y-m-d', 'after:2000-01-01'],
+            'date_fin' => ['bail', 'required', 'date_format:Y-m-d'],
             'motif' => ['nullable', 'string', 'max:500'],
             'piece_justificative' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
         ], [
             'id_type.*' => 'Choisissez un type de congé.',
             'date_debut.*' => 'Choisissez la date de début.',
-            'date_fin.after_or_equal' => 'La date de fin ne peut pas être avant la date de début.',
             'date_fin.*' => 'Choisissez la date de fin.',
             'motif.*' => 'Le motif ne doit pas dépasser 500 caractères.',
             'piece_justificative.*' => 'Le justificatif doit être un fichier PDF, JPG ou PNG de 2 Mo maximum.',
         ]);
+
+        // Les dates AAAA-MM-JJ se comparent comme du texte
+        if ($data['date_fin'] < $data['date_debut']) {
+            return response()->json(['message' => 'La date de fin ne peut pas être avant la date de début.'], 422);
+        }
 
         $demande->id_type = (int) $data['id_type'];
         $demande->date_debut = $data['date_debut'];

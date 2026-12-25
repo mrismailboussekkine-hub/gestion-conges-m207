@@ -93,7 +93,7 @@ class EmployeController extends Controller
             'login' => ['required', 'max:50', 'regex:/^[A-Za-z0-9._-]+$/', Rule::unique('employe', 'login')->ignore($employe?->cin, 'cin')],
             'password' => [$employe ? 'nullable' : 'required', 'string', 'min:6', 'max:72'],
             'adresse' => ['nullable', 'string', 'max:150'],
-            'date_naiss' => ['nullable', 'date_format:Y-m-d', 'before:today'],
+            'date_naiss' => ['bail', 'nullable', 'date_format:Y-m-d', 'before:today'],
             'date_deb' => ['nullable', 'date_format:Y-m-d'],
             'nom_entite' => ['nullable', 'string', 'max:50'],
             'role' => ['required', 'in:employe,rh,admin'],

@@ -90,6 +90,14 @@ class DemandeApiTest extends TestCase
             ->assertJsonPath('message', 'La date de fin ne peut pas être avant la date de début.');
     }
 
+    public function test_une_date_fausse_est_refusee(): void
+    {
+        $this->connecter('AA111111');
+
+        $this->postJson('/api/demandes', [...$this->nouvelle, 'date_debut' => 'abc'])->assertUnprocessable();
+        $this->postJson('/api/demandes', [...$this->nouvelle, 'date_fin' => '2027-13-45'])->assertUnprocessable();
+    }
+
     public function test_deux_demandes_n_ont_pas_les_memes_jours(): void
     {
         $this->connecter('AA111111');

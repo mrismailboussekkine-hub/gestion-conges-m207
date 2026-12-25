@@ -40,9 +40,9 @@ export default function Balances() {
     }
   }
 
-  function createYear(event) {
+  async function createYear(event) {
     event.preventDefault();
-    run(() => ajouter(ROUTE, { annee: nouvelleAnnee }), Number(nouvelleAnnee));
+    await run(() => ajouter(ROUTE, { annee: nouvelleAnnee }), Number(nouvelleAnnee));
   }
 
   const annees = [...new Set(soldes.map(s => s.annee))];
