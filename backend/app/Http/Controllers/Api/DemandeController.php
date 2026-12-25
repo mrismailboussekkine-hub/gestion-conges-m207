@@ -20,7 +20,7 @@ class DemandeController extends Controller
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
-        $query = Conge::with(['employe', 'typeConge', 'historique'])->orderByDesc('date_debut');
+        $query = Conge::with(['employe', 'typeConge', 'historique.validateur'])->orderByDesc('date_debut');
 
         if ($user->role !== 'rh') {
             if ($user->responsable === 'oui') {

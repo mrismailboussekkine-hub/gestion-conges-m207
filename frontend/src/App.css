@@ -293,6 +293,11 @@ input::placeholder {
   color: var(--gris);
 }
 
+.balance-detail {
+  margin: 2px 0 0;
+  color: var(--gris);
+}
+
 .balance strong {
   color: var(--texte);
 }

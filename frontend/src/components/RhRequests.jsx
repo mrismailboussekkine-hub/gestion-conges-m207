@@ -179,7 +179,10 @@ function Detail({ request, onError }) {
       {request.date_decision && (
         <>
           <dt>Décision</dt>
-          <dd>{request.statut} le {formatDate(request.date_decision.slice(0, 10))}</dd>
+          <dd>
+            {request.statut} le {formatDate(request.date_decision.slice(0, 10))}
+            {request.validateur && <>, par {request.validateur.prenom} {request.validateur.nom}</>}
+          </dd>
           <dt>Commentaire</dt>
           <dd>{request.commentaire || 'Aucun commentaire'}</dd>
         </>

@@ -27,10 +27,13 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
         <div>
           <h1>Bonjour {employee.prenom}</h1>
           {soldes.filter(s => s.annee === annee).map(s => (
-            <p key={s.id_type} className="balance">
-              Solde {s.libelle_type.toLowerCase()} {annee} : <strong>{ecrireJours(s.nbj)}</strong>
-              {s.en_attente > 0 && <>, dont {s.en_attente} en attente</>}
-            </p>
+            <div key={s.id_type}>
+              <p className="balance">
+                Solde {s.libelle_type.toLowerCase()} {annee} : <strong>{ecrireJours(s.nbj)}</strong>
+                {s.en_attente > 0 && <>, dont {s.en_attente} en attente</>}
+              </p>
+              <p className="balance-detail">Acquis : {ecrireJours(s.acquis)}. Pris : {ecrireJours(s.pris)}.</p>
+            </div>
           ))}
         </div>
         <button className="button" onClick={onNew}>Nouvelle demande</button>
@@ -73,7 +76,13 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
                       <td>{ecrireJours(r.nbj_dem)}</td>
                       <td>
                         <span className={'status ' + classesStatut[r.statut]}>{r.statut}</span>
-                        {r.commentaire && <p className="comment">RH : {r.commentaire}</p>}
+                        {r.date_decision && (
+                          <p className="comment">
+                            Le {formatDate(r.date_decision.slice(0, 10))}
+                            {r.validateur && <>, par {r.validateur.prenom} {r.validateur.nom}</>}
+                            {r.commentaire && <> : {r.commentaire}</>}
+                          </p>
+                        )}
                       </td>
                       <td className="row-actions">
                         {r.statut !== EN_ATTENTE && <span className="locked">Verrouillée</span>}

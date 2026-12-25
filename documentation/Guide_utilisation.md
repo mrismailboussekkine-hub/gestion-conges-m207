@@ -8,7 +8,7 @@ Ouvrir `http://localhost:5173`, écrire son identifiant et son mot de passe, pui
 
 ## Employé
 
-**Tableau de bord** : le solde, les congés de l'année et la liste de ses demandes.
+**Tableau de bord** : les jours restants, acquis et pris, les congés de l'année et la liste de ses demandes.
 
 ![Tableau de bord](captures/1_tableau_de_bord.png)
 
@@ -23,7 +23,7 @@ Ouvrir `http://localhost:5173`, écrire son identifiant et son mot de passe, pui
 
 **Modifier ou supprimer** : possible seulement si la demande est « En attente ». Après la décision du RH, elle est verrouillée.
 
-**La réponse** : le statut devient « Acceptée » ou « Refusée ». Le commentaire du RH est affiché sous le statut.
+**La réponse** : le statut devient « Acceptée » ou « Refusée ». La date, le nom du RH et son commentaire sont affichés sous le statut.
 
 ## Responsable
 

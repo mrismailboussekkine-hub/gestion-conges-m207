@@ -28,9 +28,20 @@ class SoldeConge extends Model
     // Jours déjà demandés mais pas encore traités par le RH
     public function joursEnAttente(?int $saufDemande = null): int
     {
+        return $this->compterJours('En attente', $saufDemande);
+    }
+
+    // Jours acceptés par le RH
+    public function joursPris(): int
+    {
+        return $this->compterJours('Acceptée');
+    }
+
+    private function compterJours(string $statut, ?int $saufDemande = null): int
+    {
         $demandes = Conge::where('cin_employe', $this->cin_employe)
             ->where('id_type', $this->id_type)
-            ->where('statut', 'En attente')
+            ->where('statut', $statut)
             ->get();
 
         $total = 0;

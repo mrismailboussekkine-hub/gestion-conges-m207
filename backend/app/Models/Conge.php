@@ -85,6 +85,7 @@ class Conge extends Model
             'statut' => $this->statut,
             'commentaire' => $this->historique?->commentaire,
             'date_decision' => $this->historique?->date_decision,
+            'validateur' => $this->historique?->validateur?->only(['nom', 'prenom']),
             'employe' => $this->employe->only(['cin', 'nom', 'prenom']),
         ];
     }

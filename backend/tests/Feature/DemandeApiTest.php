@@ -185,6 +185,8 @@ class DemandeApiTest extends TestCase
             ->assertJsonPath('0.libelle_type', 'Annuel')
             ->assertJsonPath('0.nbj', 13)
             ->assertJsonPath('0.en_attente', 5)
+            ->assertJsonPath('0.pris', 5)
+            ->assertJsonPath('0.acquis', 18)
             ->assertJsonPath('0.annee', 2027);
         $this->getJson('/api/types-conges')->assertOk()->assertJsonCount(3);
     }

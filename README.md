@@ -29,6 +29,7 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 | `database/` | Script SQL des 7 tables et données de test |
 | `documentation/` | Conception, contrat API, guide, tests et déploiement |
 | `.github/workflows/` | Intégration continue : tests à chaque modification |
+| `1_installer.bat`, `2_lancer.bat` | Installer et lancer l'application sur Windows |
 
 ## Documentation
 
@@ -62,6 +63,10 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 ## Installation
 
 Il faut PHP 8.2 ou plus, Composer, Node.js et MySQL (Wamp). MySQL doit être démarré.
+
+**Avec Windows et Wamp** : double-cliquer sur `1_installer.bat` (la première fois), puis sur `2_lancer.bat`. Attention : `1_installer.bat` efface la base `gestion_conges` et la recrée.
+
+**À la main :**
 
 **Laravel**, dans un premier terminal :
 
