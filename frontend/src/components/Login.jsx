@@ -21,7 +21,7 @@ export default function Login({ onLogin }) {
     setSending(true);
     try {
       const employee = await login(identifiant.trim(), password);
-      onLogin(employee);
+      await onLogin(employee);
     } catch (err) {
       setError(err.message);
       setSending(false);

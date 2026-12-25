@@ -3,41 +3,77 @@ import Login from './components/Login.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import LeaveRequest from './components/LeaveRequest.jsx';
-import { getUser, logout } from './api.js';
-import { demandesFictives } from './data.js';
+import { createDemande, deleteDemande, getDemandes, getSoldes, getTypes, getUser, logout, updateDemande } from './api.js';
 import { formatDate } from './dates.js';
 
 export default function App() {
   const [employee, setEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState('dashboard');
-  const [requests, setRequests] = useState(demandesFictives);
+  const [requests, setRequests] = useState([]);
+  const [soldes, setSoldes] = useState([]);
+  const [types, setTypes] = useState([]);
+  const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
-  // Si un token existe déjà, on récupère le profil sans redemander le mot de passe
+  // Au démarrage : si un token existe, on récupère le profil
   useEffect(() => {
     if (!localStorage.getItem('token')) {
       setLoading(false);
       return;
     }
     getUser()
-      .then(setEmployee)
+      .then(openSession)
       .catch(() => localStorage.removeItem('token'))
       .finally(() => setLoading(false));
   }, []);
 
-  function goTo(newPage) {
+  async function openSession(user) {
+    try {
+      const [listeTypes, mesSoldes] = await Promise.all([getTypes(), getSoldes()]);
+      setTypes(listeTypes);
+      setSoldes(mesSoldes);
+      await loadRequests(user);
+    } catch (err) {
+      setError(err.message);
+    }
+    setEmployee(user);
+  }
+
+  // Le RH et le responsable reçoivent aussi les demandes des autres : ici on garde les siennes
+  async function loadRequests(user) {
+    const liste = await getDemandes();
+    setRequests(liste.filter(r => r.employe.cin === user.cin));
+  }
+
+  function goTo(newPage, request = null) {
     setMessage('');
+    setError('');
+    setEditing(request);
     setPage(newPage);
   }
 
-  function addRequest(request) {
-    setRequests([{ ...request, id_demande: Date.now(), statut: 'En attente' }, ...requests]);
+  // Appelée par le formulaire, pour une nouvelle demande ou une modification
+  async function saveRequest(formData) {
+    const data = editing ? await updateDemande(editing.id_demande, formData) : await createDemande(formData);
+    await loadRequests(employee);
+    goTo('dashboard');
     setMessage(
-      'Demande envoyée : du ' + formatDate(request.date_debut) + ' au ' + formatDate(request.date_fin) +
-      '. Le service RH va la traiter.'
+      data.message + ' Du ' + formatDate(data.demande.date_debut) + ' au ' + formatDate(data.demande.date_fin) + '.'
     );
-    setPage('dashboard');
+  }
+
+  async function removeRequest(request) {
+    setMessage('');
+    setError('');
+    try {
+      const data = await deleteDemande(request.id_demande);
+      setMessage(data.message);
+    } catch (err) {
+      setError(err.message);
+    }
+    await loadRequests(employee).catch(() => {});
   }
 
   async function handleLogout() {
@@ -47,6 +83,7 @@ export default function App() {
       // Le token est supprimé du navigateur même si le serveur ne répond pas
     }
     setEmployee(null);
+    setRequests([]);
     goTo('dashboard');
   }
 
@@ -55,7 +92,7 @@ export default function App() {
   }
 
   if (!employee) {
-    return <Login onLogin={setEmployee} />;
+    return <Login onLogin={openSession} />;
   }
 
   return (
@@ -63,10 +100,25 @@ export default function App() {
       <Sidebar employee={employee} page={page} onNavigate={goTo} onLogout={handleLogout} />
       <main className="content">
         {page === 'dashboard' && (
-          <Dashboard employee={employee} requests={requests} message={message} onNew={() => goTo('request')} />
+          <Dashboard
+            employee={employee}
+            requests={requests}
+            soldes={soldes}
+            message={message}
+            error={error}
+            onNew={() => goTo('request')}
+            onEdit={request => goTo('request', request)}
+            onDelete={removeRequest}
+          />
         )}
         {page === 'request' && (
-          <LeaveRequest onSubmit={addRequest} onCancel={() => goTo('dashboard')} />
+          <LeaveRequest
+            key={editing ? editing.id_demande : 'nouvelle'}
+            request={editing}
+            types={types}
+            onSubmit={saveRequest}
+            onCancel={() => goTo('dashboard')}
+          />
         )}
       </main>
     </div>

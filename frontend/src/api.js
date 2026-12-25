@@ -2,15 +2,20 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
 // Envoie une requête à Laravel et renvoie la réponse JSON
 async function request(method, route, body) {
-  const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
+  const headers = { Accept: 'application/json' };
   const token = localStorage.getItem('token');
   if (token) {
     headers.Authorization = 'Bearer ' + token;
   }
+  // Un FormData (avec fichier) est envoyé tel quel, le reste en JSON
+  if (body && !(body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify(body);
+  }
 
   let response;
   try {
-    response = await fetch(API_URL + route, { method, headers, body: body && JSON.stringify(body) });
+    response = await fetch(API_URL + route, { method, headers, body });
   } catch {
     throw new Error('Le serveur ne répond pas. Vérifiez que Laravel est démarré.');
   }
@@ -39,4 +44,30 @@ export async function logout() {
   } finally {
     localStorage.removeItem('token');
   }
+}
+
+export function getTypes() {
+  return request('GET', '/types-conges');
+}
+
+export function getSoldes() {
+  return request('GET', '/soldes-conges');
+}
+
+export function getDemandes() {
+  return request('GET', '/demandes');
+}
+
+export function createDemande(formData) {
+  return request('POST', '/demandes', formData);
+}
+
+export function updateDemande(id, formData) {
+  // PHP ne lit pas les fichiers avec PUT : on envoie un POST avec _method=PUT
+  formData.append('_method', 'PUT');
+  return request('POST', '/demandes/' + id, formData);
+}
+
+export function deleteDemande(id) {
+  return request('DELETE', '/demandes/' + id);
 }

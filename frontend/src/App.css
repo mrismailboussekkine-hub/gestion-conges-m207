@@ -131,6 +131,10 @@ input::placeholder {
   background: #e8f4ed;
 }
 
+.error.top {
+  margin: 0 0 28px;
+}
+
 /* Page de connexion */
 
 .login {
@@ -370,7 +374,7 @@ input::placeholder {
 
 table {
   width: 100%;
-  min-width: 560px;
+  min-width: 720px;
   border-collapse: collapse;
   text-align: left;
   font-variant-numeric: tabular-nums;
@@ -400,6 +404,33 @@ td {
   margin: 14px 0 0;
   color: var(--gris);
   font-size: 14px;
+}
+
+.row-actions {
+  white-space: nowrap;
+}
+
+.link {
+  margin-right: 18px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--vert-clair);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--vert);
+}
+
+.link.danger {
+  color: #a93529;
+}
+
+.locked {
+  color: var(--gris);
 }
 
 /* Formulaire de demande */
