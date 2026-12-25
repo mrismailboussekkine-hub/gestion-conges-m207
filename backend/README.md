@@ -28,17 +28,23 @@ Mot de passe de tous les comptes : `123456`
 | Login | Rôle |
 |---|---|
 | `oumaima.hamdach` | employe |
-| `ismail.bouskine` | responsable |
+| `ismail.bouskine` | employe, avec responsable = oui |
 | `meryem.arjaoui` | rh |
 | `anas.rhazali` | admin |
 
-## Routes du Sprint 2
+## Routes
 
-| Méthode | Route | Token | Réponse |
-|---|---|---|---|
-| POST | `/api/login` | Non | 200 : `employee` et `token`. 401 : identifiant ou mot de passe incorrect. 422 : champ vide |
-| GET | `/api/user` | Oui | 200 : `employee`. 401 : pas de token |
-| POST | `/api/logout` | Oui | 200 : le token est supprimé |
+La liste complète est dans `documentation/Contrat_API.md`.
+
+| Méthode | Route | Fonction |
+|---|---|---|
+| POST | `/api/login` | Se connecter |
+| POST | `/api/logout` | Se déconnecter |
+| GET | `/api/user` | Profil connecté |
+| GET | `/api/types-conges` | Types de congé |
+| GET | `/api/soldes-conges` | Soldes de l'employé connecté |
+| GET, POST | `/api/demandes` | Voir la liste, créer une demande |
+| GET, PUT, DELETE | `/api/demandes/{id}` | Voir, modifier ou supprimer une demande |
 
 Exemple pour `POST /api/login` :
 
@@ -53,7 +59,7 @@ Pour les routes avec token, ajouter dans Postman : `Authorization` → `Bearer T
 
 ## Les rôles
 
-Le rôle est dans `employe.role`. Pour protéger une route : `->middleware('role:rh')`.
+Le rôle est dans `employe.role` : `employe`, `rh` ou `admin`. Un responsable a `employe.responsable` = `oui`. Pour protéger une route : `->middleware('role:rh')`.
 
 ## Tests
 
