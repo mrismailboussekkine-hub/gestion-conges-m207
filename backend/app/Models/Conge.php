@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Conge extends Model
 {
@@ -32,6 +34,33 @@ class Conge extends Model
         return $this->belongsTo(TypeConge::class, 'id_type', 'id_type');
     }
 
+    public function historique(): HasOne
+    {
+        return $this->hasOne(HistoriqueConge::class, 'id_demande', 'id_demande');
+    }
+
+    // Compte tous les jours, samedi et dimanche compris
+    public static function nombreDeJours(string $debut, string $fin): int
+    {
+        return (int) Carbon::parse($debut)->diffInDays($fin) + 1;
+    }
+
+    // Du 31/12/2026 au 05/01/2027 : [2026 => 1, 2027 => 5]
+    public function joursParAnnee(): array
+    {
+        $premiere = (int) substr($this->date_debut, 0, 4);
+        $derniere = (int) substr($this->date_fin, 0, 4);
+
+        $jours = [];
+        for ($annee = $premiere; $annee <= $derniere; $annee++) {
+            $debut = $annee === $premiere ? $this->date_debut : "$annee-01-01";
+            $fin = $annee === $derniere ? $this->date_fin : "$annee-12-31";
+            $jours[$annee] = self::nombreDeJours($debut, $fin);
+        }
+
+        return $jours;
+    }
+
     // Format envoyé à React (voir documentation/Contrat_API.md)
     public function toApi(): array
     {
@@ -45,6 +74,8 @@ class Conge extends Model
             'motif' => $this->motif,
             'piece_justificative' => $this->piece_justificative,
             'statut' => $this->statut,
+            'commentaire' => $this->historique?->commentaire,
+            'date_decision' => $this->historique?->date_decision,
             'employe' => $this->employe->only(['cin', 'nom', 'prenom']),
         ];
     }

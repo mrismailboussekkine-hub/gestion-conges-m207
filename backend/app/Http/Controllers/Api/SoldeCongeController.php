@@ -21,7 +21,8 @@ class SoldeCongeController extends Controller
         return response()->json($soldes->map(fn ($solde) => [
             'id_type' => $solde->id_type,
             'libelle_type' => $solde->typeConge->libelle_type,
-            'nbj' => (float) $solde->nbj,
+            'nbj' => $solde->nbj,
+            'en_attente' => $solde->joursEnAttente(),
             'annee' => $solde->annee,
             'DateDernier_Mise_Jour' => $solde->DateDernier_Mise_Jour,
         ]));

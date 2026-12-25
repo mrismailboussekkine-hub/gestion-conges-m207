@@ -25,7 +25,8 @@ L'adresse `http://10.231.0.125:8000/api` marche seulement si Aya et Anas sont su
 | GET | `/demandes/{id}` | Voir une demande | Connecté, selon les droits | Prêt |
 | PUT | `/demandes/{id}` | Modifier sa demande « En attente » | Auteur de la demande | Prêt |
 | DELETE | `/demandes/{id}` | Supprimer sa demande « En attente » | Auteur de la demande | Prêt |
-| PATCH | `/demandes/{id}/decision` | Accepter ou refuser | RH | Sprint 4 |
+| GET | `/demandes/{id}/justificatif` | Télécharger le justificatif | Connecté, selon les droits | Prêt |
+| PATCH | `/demandes/{id}/decision` | Accepter ou refuser | RH | Prêt |
 | GET | `/soldes-conges` | Soldes de l'employé connecté | Connecté | Prêt |
 
 On utilise `/demandes` et pas `/conges`, comme dans le sujet. On utilise une seule route `/decision`, pas `/accepter` et `/refuser`.
@@ -146,7 +147,7 @@ Réponse 422 si un champ est faux :
 ]
 ```
 
-`statut` a trois valeurs : `En attente`, `Acceptée`, `Refusée`. Le commentaire et la date de décision seront ajoutés au Sprint 4.
+`statut` a trois valeurs : `En attente`, `Acceptée`, `Refusée`. `commentaire` et `date_decision` sont vides (`null`) avant la décision du RH. `GET /demandes/{id}` ajoute `soldes` : le solde de l'employé pour les années de la demande.
 
 ### Modifier ou supprimer
 
@@ -157,7 +158,14 @@ Réponse 422 si un champ est faux :
 | 200 | Demande modifiée ou supprimée |
 | 403 | La demande appartient à un autre employé |
 | 404 | La demande n'existe pas |
-| 422 | La demande est déjà acceptée ou refusée, ou un champ est faux |
+| 422 | La demande est déjà acceptée ou refusée, un champ est faux, ou le solde est insuffisant |
+
+### Règle du solde
+
+- Un type de congé est limité s'il existe dans la table `solde_conge`. Dans les données de test : Annuel. Maladie et Exceptionnel ne sont pas limités.
+- Jours disponibles = solde de l'année moins les jours des autres demandes « En attente ».
+- Une demande qui passe d'une année à l'autre est comptée sur les deux années.
+- Le solde diminue quand le RH accepte. Un refus ne le change pas.
 
 ## 8. Accepter ou refuser
 
@@ -176,7 +184,7 @@ Réponse 422 si un champ est faux :
 |---|---|
 | 200 | Décision enregistrée |
 | 403 | L'utilisateur n'est pas RH, ou c'est sa propre demande |
-| 422 | La demande est déjà traitée |
+| 422 | La demande est déjà traitée, ou le solde est insuffisant |
 
 ## 9. Soldes
 
@@ -188,6 +196,7 @@ Réponse 422 si un champ est faux :
     "id_type": 1,
     "libelle_type": "Annuel",
     "nbj": 13,
+    "en_attente": 5,
     "annee": 2027,
     "DateDernier_Mise_Jour": "2026-12-24"
   }
