@@ -11,24 +11,20 @@ export default function AdminList({ route, liste }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    charger();
+    charger().catch(err => setError(err.message));
   }, []);
 
   // Charge la liste, et les choix des champs qui viennent d'une autre table (service, type d'employé)
   async function charger() {
-    try {
-      const sources = {};
-      for (const champ of liste.champs) {
-        if (champ.source) {
-          const resultat = await lister(champ.source);
-          sources[champ.nom] = resultat.map(r => [r[champ.valeur], r[champ.texte]]);
-        }
+    const sources = {};
+    for (const champ of liste.champs) {
+      if (champ.source) {
+        const resultat = await lister(champ.source);
+        sources[champ.nom] = resultat.map(r => [r[champ.valeur], r[champ.texte]]);
       }
-      setChoix(sources);
-      setLignes(await lister(route));
-    } catch (err) {
-      setError(err.message);
     }
+    setChoix(sources);
+    setLignes(await lister(route));
   }
 
   function options(champ) {
@@ -54,7 +50,7 @@ export default function AdminList({ route, liste }) {
       const data = form.id === null ? await ajouter(route, form.valeurs) : await modifier(route, form.id, form.valeurs);
       setForm(null);
       setMessage(data.message);
-      charger();
+      await charger();
     } catch (err) {
       setError(err.message);
     }
@@ -67,7 +63,7 @@ export default function AdminList({ route, liste }) {
     try {
       const data = await supprimer(route, ligne[liste.cle]);
       setMessage(data.message);
-      charger();
+      await charger();
     } catch (err) {
       setError(err.message);
     }
