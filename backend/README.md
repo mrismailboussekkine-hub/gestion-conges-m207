@@ -36,15 +36,9 @@ Mot de passe de tous les comptes : `123456`
 
 La liste complète est dans `documentation/Contrat_API.md`.
 
-| Méthode | Route | Fonction |
-|---|---|---|
-| POST | `/api/login` | Se connecter |
-| POST | `/api/logout` | Se déconnecter |
-| GET | `/api/user` | Profil connecté |
-| GET | `/api/types-conges` | Types de congé |
-| GET | `/api/soldes-conges` | Soldes de l'employé connecté |
-| GET, POST | `/api/demandes` | Voir la liste, créer une demande |
-| GET, PUT, DELETE | `/api/demandes/{id}` | Voir, modifier ou supprimer une demande |
+- Pour tous : connexion, profil, demandes, soldes, types de congé
+- RH : décision et statistiques
+- Administrateur : employés, services, types, soldes
 
 Exemple pour `POST /api/login` :
 

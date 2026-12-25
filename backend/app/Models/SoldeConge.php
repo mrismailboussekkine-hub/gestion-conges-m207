@@ -15,6 +15,11 @@ class SoldeConge extends Model
 
     protected $casts = ['nbj' => 'float'];
 
+    public function employe(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class, 'cin_employe', 'cin');
+    }
+
     public function typeConge(): BelongsTo
     {
         return $this->belongsTo(TypeConge::class, 'id_type', 'id_type');
@@ -42,6 +47,26 @@ class SoldeConge extends Model
     public static function estLimite(int $idType): bool
     {
         return self::where('id_type', $idType)->exists();
+    }
+
+    // Crée les soldes qui manquent pour un employé : nb_par_mois x 12. Renvoie le nombre de soldes créés.
+    public static function creerPour(Employee $employe, int $annee): int
+    {
+        $types = self::distinct()->pluck('id_type');
+        if ($types->isEmpty()) {
+            $types = TypeConge::where('libelle_type', 'Annuel')->pluck('id_type');
+        }
+
+        $total = 0;
+        foreach ($types as $idType) {
+            $solde = self::firstOrCreate(
+                ['cin_employe' => $employe->cin, 'id_type' => $idType, 'annee' => $annee],
+                ['nbj' => $employe->typeEmploye->nb_par_mois * 12, 'DateDernier_Mise_Jour' => now()->toDateString()]
+            );
+            $total += $solde->wasRecentlyCreated ? 1 : 0;
+        }
+
+        return $total;
     }
 
     public static function trouver(Conge $demande, int $annee): ?self
