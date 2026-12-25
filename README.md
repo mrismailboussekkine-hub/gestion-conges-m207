@@ -13,20 +13,23 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 
 ## Fonctionnalités
 
-- Connexion selon le rôle : employé, responsable, RH, administrateur
-- Dépôt d'une demande de congé
-- Suivi des demandes : En attente, Acceptée, Refusée
-- Consultation du solde et de l'historique
-- Traitement des demandes par le RH
+| Fonctionnalité | État |
+|---|---|
+| Connexion selon le rôle : employé, responsable, RH, administrateur | Prête |
+| Déposer, consulter, modifier et supprimer une demande | Prête |
+| Consulter son solde | Prête |
+| Accepter ou refuser une demande (RH), mise à jour du solde | À faire |
+| Demandes de l'équipe (responsable) et historique des décisions | À faire |
+| Gérer les comptes et les rôles (administrateur) | À faire |
 
 ## Organisation du dépôt
 
 | Dossier | Contenu |
 |---|---|
-| `frontend/` | Application React (ajoutée au Sprint 2) |
-| `backend/` | API Laravel (ajoutée au Sprint 2) |
-| `database/` | Script SQL de création des tables |
-| `documentation/` | Cahier des charges, maquettes, MCD et MLD |
+| `frontend/` | Application React |
+| `backend/` | API Laravel |
+| `database/` | Script SQL des 7 tables et données de test |
+| `documentation/` | Cahier des charges, maquettes, MCD, MLD, cas d'utilisation, contrat API |
 
 ## Documentation
 
@@ -55,4 +58,28 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 
 ## Installation
 
-À compléter au Sprint 2, après l'installation de Laravel et de React.
+Il faut PHP 8.2 ou plus, Composer, Node.js et MySQL (Wamp). MySQL doit être démarré.
+
+**Laravel**, dans un premier terminal :
+
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+**React**, dans un deuxième terminal :
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Ouvrir `http://localhost:5173`. Les comptes de test sont dans [backend/README.md](backend/README.md).
+
+Après une mise à jour des tables : `php artisan migrate:fresh --seed`. Cette commande efface les données de la base.

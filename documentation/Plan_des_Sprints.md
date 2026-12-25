@@ -37,7 +37,7 @@ Anas attend les noms des tables de TASK-07 avant de créer les tables dans Larav
 | Ordre | Tâche | Jira | Membre | Branche | Où |
 |---|---|---|---|---|---|
 | 1 | TASK-08 – Modèles, migrations et API | GSCON-48 | Anas | `feature/api-demandes` | `backend/` |
-| 1 | TASK-09 – Formulaire de demande | GSCON-49 | Aya | `feature/formulaire-demande` | `frontend/` |
+| 1 | TASK-09 – Formulaire de demande | GSCON-49 | Aya | `feature/modifier-demande` | `frontend/` |
 | 1 | TASK-10 – Scénarios de test | GSCON-50 | Meriem | `feature/scenarios-tests` | `documentation/` |
 | 2 | TASK-11 – Liste des demandes | GSCON-51 | Youssra | `feature/liste-demandes` | `frontend/` |
 | 2 | TASK-23 – Intégration continue (CI) | GSCON-66 | Ismail | `feature/ci` | `.github/workflows/` |
