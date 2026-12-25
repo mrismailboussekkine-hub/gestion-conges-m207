@@ -61,6 +61,15 @@ class Conge extends Model
         return $jours;
     }
 
+    // Jours de la demande compris entre deux dates
+    public function joursEntre(string $du, string $au): int
+    {
+        $debut = max($this->date_debut, $du);
+        $fin = min($this->date_fin, $au);
+
+        return $debut <= $fin ? self::nombreDeJours($debut, $fin) : 0;
+    }
+
     // Format envoyé à React (voir documentation/Contrat_API.md)
     public function toApi(): array
     {

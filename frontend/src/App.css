@@ -377,7 +377,6 @@ table {
   min-width: 720px;
   border-collapse: collapse;
   text-align: left;
-  font-variant-numeric: tabular-nums;
 }
 
 th {
@@ -505,6 +504,111 @@ td {
   background: #fbeceb;
 }
 
+/* Statistiques */
+
+.counts.first {
+  margin-top: 0;
+}
+
+.year-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-choice.above {
+  margin-bottom: 14px;
+}
+
+.year-choice label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.year-choice select,
+.year-choice input {
+  width: 110px;
+}
+
+.bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-space {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 180px;
+  border-bottom: 1px solid #94a19a;
+}
+
+.bar {
+  width: 28px;
+  max-width: 70%;
+  border-radius: 4px 4px 0 0;
+  background: var(--vert-clair);
+}
+
+.bar-value {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bar-month {
+  display: block;
+  padding-top: 6px;
+  color: var(--gris);
+  font-size: 14px;
+  text-align: center;
+}
+
+.group {
+  margin-top: 44px;
+}
+
+/* Administration */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.toolbar input[type='search'] {
+  max-width: 300px;
+}
+
+.note.top {
+  margin: 0 0 12px;
+}
+
+.admin-form {
+  max-width: 760px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.fields .note {
+  margin-top: 6px;
+}
+
+input.small {
+  width: 96px;
+  min-height: 38px;
+  padding: 6px 8px;
+}
+
 /* Formulaire de demande */
 
 .request-form {
@@ -567,6 +671,7 @@ td {
 
   .sidebar nav {
     display: flex;
+    overflow-x: auto;
   }
 
   .sidebar nav button {
@@ -614,6 +719,14 @@ td {
 
   .dates {
     grid-template-columns: 1fr;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-month {
+    font-size: 11px;
   }
 
   /* Le tableau défile, mais le détail reste visible */
