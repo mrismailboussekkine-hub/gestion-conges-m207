@@ -5,6 +5,9 @@ DROP DATABASE IF EXISTS gestion_conges;
 CREATE DATABASE gestion_conges CHARACTER SET utf8mb4;
 USE gestion_conges;
 
+-- InnoDB est nécessaire pour les clés étrangères (Wamp utilise MyISAM par défaut)
+SET default_storage_engine = InnoDB;
+
 CREATE TABLE service (
     id_service INT PRIMARY KEY AUTO_INCREMENT,
     nom_service VARCHAR(100) NOT NULL,
