@@ -4,8 +4,13 @@ import Sidebar from './components/Sidebar.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import LeaveRequest from './components/LeaveRequest.jsx';
 import RhRequests from './components/RhRequests.jsx';
+import Statistics from './components/Statistics.jsx';
+import Administration from './components/Administration.jsx';
 import { createDemande, deleteDemande, getDemandes, getSoldes, getTypes, getUser, logout, updateDemande } from './api.js';
 import { formatDate } from './dates.js';
+
+// Première page affichée après la connexion
+const premieresPages = { employe: 'dashboard', rh: 'rh', admin: 'admin' };
 
 export default function App() {
   const [employee, setEmployee] = useState(null);
@@ -37,7 +42,7 @@ export default function App() {
     } catch (err) {
       setError(err.message);
     }
-    setPage(user.role === 'rh' ? 'rh' : 'dashboard');
+    setPage(premieresPages[user.role]);
     setEmployee(user);
   }
 
@@ -122,7 +127,10 @@ export default function App() {
             onCancel={() => goTo('dashboard')}
           />
         )}
-        {page === 'rh' && <RhRequests employee={employee} />}
+        {page === 'rh' && <RhRequests key="rh" employee={employee} canDecide />}
+        {page === 'equipe' && <RhRequests key="equipe" employee={employee} />}
+        {page === 'stats' && <Statistics />}
+        {page === 'admin' && <Administration />}
       </main>
     </div>
   );

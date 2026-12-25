@@ -10,7 +10,8 @@ const filtres = [
   { statut: '', texte: 'Toutes' }
 ];
 
-export default function RhRequests({ employee }) {
+// Avec canDecide : Espace RH. Sans canDecide : le responsable consulte son équipe.
+export default function RhRequests({ employee, canDecide = false }) {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filtre, setFiltre] = useState(EN_ATTENTE);
@@ -21,11 +22,15 @@ export default function RhRequests({ employee }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    getDemandes()
-      .then(setRequests)
+    chargerDemandes()
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
+
+  async function chargerDemandes() {
+    const toutes = await getDemandes();
+    setRequests(canDecide ? toutes : toutes.filter(r => r.employe.cin !== employee.cin));
+  }
 
   const liste = requests.filter(r => filtre === '' || r.statut === filtre);
 
@@ -67,7 +72,7 @@ export default function RhRequests({ employee }) {
       setError(err.message);
     }
     setSending(false);
-    getDemandes().then(setRequests).catch(() => {});
+    chargerDemandes().catch(() => {});
   }
 
   return (
@@ -76,7 +81,10 @@ export default function RhRequests({ employee }) {
       {error && <p className="error top" role="alert">{error}</p>}
 
       <header className="page-header">
-        <h1>Demandes des employés</h1>
+        <div>
+          <h1>{canDecide ? 'Demandes des employés' : 'Demandes de mon équipe'}</h1>
+          {!canDecide && <p className="balance">Vous consultez les demandes. Le RH prend la décision.</p>}
+        </div>
       </header>
 
       <div className="filters">
@@ -107,7 +115,7 @@ export default function RhRequests({ employee }) {
                     <td><span className={'status ' + classesStatut[r.statut]}>{r.statut}</span></td>
                     <td>
                       <button className="link" onClick={() => open(r)}>
-                        {detail?.id_demande === r.id_demande ? 'Fermer' : r.statut === EN_ATTENTE ? 'Traiter' : 'Voir'}
+                        {detail?.id_demande === r.id_demande ? 'Fermer' : canDecide && r.statut === EN_ATTENTE ? 'Traiter' : 'Voir'}
                       </button>
                     </td>
                   </tr>
@@ -116,10 +124,10 @@ export default function RhRequests({ employee }) {
                       <td colSpan="7">
                         <div className="detail-content">
                           <Detail request={detail} onError={setError} />
-                          {detail.statut === EN_ATTENTE && detail.employe.cin === employee.cin && (
+                          {canDecide && detail.statut === EN_ATTENTE && detail.employe.cin === employee.cin && (
                             <p className="note">C'est votre demande. Un autre RH doit la traiter.</p>
                           )}
-                          {detail.statut === EN_ATTENTE && detail.employe.cin !== employee.cin && (
+                          {canDecide && detail.statut === EN_ATTENTE && detail.employe.cin !== employee.cin && (
                             <>
                               <label htmlFor="comment">Commentaire (facultatif)</label>
                               <textarea id="comment" rows="2" maxLength="500" value={comment} onChange={e => setComment(e.target.value)} />
