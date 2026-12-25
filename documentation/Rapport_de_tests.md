@@ -4,8 +4,9 @@
 |---|---|
 | Date | 25/12/2026 |
 | Version | `main`, avant la version 1.0.0 |
-| Tests Laravel | 50 tests, tous réussis |
+| Tests Laravel | 51 tests, tous réussis |
 | Tests React | 5 tests, tous réussis |
+| Intégration continue | GitHub Actions, Pull Request #17 : Laravel et React réussis |
 | Tests dans le navigateur | Chrome, avec Laravel et MySQL (MariaDB) |
 
 Ces résultats viennent de tests automatiques. La vérification à la main est à faire par l'équipe : remplir la dernière colonne avec le prénom et la date.
@@ -54,6 +55,7 @@ Ces résultats viennent de tests automatiques. La vérification à la main est �
 | Un congé du 31/12/2026 au 05/01/2027 n'était pas affiché sur l'année 2027 | Le calendrier coupe le congé au début de l'année |
 | On pouvait demander plus de jours que le solde | Contrôle dans Laravel, demandes en attente comprises |
 | On pouvait demander deux fois les mêmes jours | Contrôle des dates dans Laravel |
+| Avec Xdebug, l'envoi d'une demande donnait une erreur 500 (trouvé par la CI) | Comparaison directe des deux dates |
 | Après la création des soldes 2028, le tableau de bord affichait 2028 | L'année en cours ou la prochaine est affichée, avec un choix d'année |
 
 ## Relancer les tests
