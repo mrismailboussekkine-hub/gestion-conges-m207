@@ -1,11 +1,12 @@
 const roles = {
   employe: 'Employé',
-  responsable: 'Responsable',
   rh: 'Ressources humaines',
   admin: 'Administrateur'
 };
 
 export default function Sidebar({ employee, page, onNavigate, onLogout }) {
+  const isManager = employee.role === 'employe' && employee.responsable === 'oui';
+
   return (
     <aside className="sidebar">
       <p className="brand">GestCongés</p>
@@ -20,7 +21,7 @@ export default function Sidebar({ employee, page, onNavigate, onLogout }) {
       <div className="account">
         <p>
           <strong>{employee.prenom} {employee.nom}</strong>
-          <span>{roles[employee.role]}</span>
+          <span>{isManager ? 'Responsable' : roles[employee.role]}</span>
         </p>
         <button onClick={onLogout}>Déconnexion</button>
       </div>

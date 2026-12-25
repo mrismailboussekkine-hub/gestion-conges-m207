@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { typesConge } from '../data.js';
 import { ecrireJours, nombreDeJours } from '../dates.js';
 
-export default function LeaveRequest({ onSubmit, onCancel }) {
-  const [type, setType] = useState('Annuel');
-  const [start, setStart] = useState('');
-  const [end, setEnd] = useState('');
-  const [reason, setReason] = useState('');
+// Sans "request" : nouvelle demande. Avec "request" : modification.
+export default function LeaveRequest({ request, types, onSubmit, onCancel }) {
+  const [type, setType] = useState(request ? request.id_type : types[0]?.id_type);
+  const [start, setStart] = useState(request ? request.date_debut : '');
+  const [end, setEnd] = useState(request ? request.date_fin : '');
+  const [reason, setReason] = useState(request?.motif || '');
   const [file, setFile] = useState(null);
   const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
 
   const datesValides = start && end && end >= start;
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     if (!start || !end) {
       setError('Choisissez la date de début et la date de fin.');
@@ -22,26 +23,36 @@ export default function LeaveRequest({ onSubmit, onCancel }) {
       setError('La date de fin ne peut pas être avant la date de début.');
       return;
     }
-    onSubmit({
-      libelle_type: type,
-      date_debut: start,
-      date_fin: end,
-      nbj_dem: nombreDeJours(start, end),
-      motif: reason,
-      piece_justificative: file ? file.name : null
-    });
+
+    const formData = new FormData();
+    formData.append('id_type', type);
+    formData.append('date_debut', start);
+    formData.append('date_fin', end);
+    formData.append('motif', reason);
+    if (file) {
+      formData.append('piece_justificative', file);
+    }
+
+    setError('');
+    setSending(true);
+    try {
+      await onSubmit(formData);
+    } catch (err) {
+      setError(err.message);
+      setSending(false);
+    }
   }
 
   return (
     <>
       <header className="page-header">
-        <h1>Demande de congé</h1>
+        <h1>{request ? 'Modifier la demande' : 'Demande de congé'}</h1>
       </header>
 
       <form className="request-form" onSubmit={handleSubmit} noValidate>
         <label htmlFor="type">Type de congé</label>
         <select id="type" value={type} onChange={e => setType(e.target.value)}>
-          {typesConge.map(t => <option key={t.id_type}>{t.libelle_type}</option>)}
+          {types.map(t => <option key={t.id_type} value={t.id_type}>{t.libelle_type}</option>)}
         </select>
 
         <div className="dates">
@@ -57,15 +68,20 @@ export default function LeaveRequest({ onSubmit, onCancel }) {
         </div>
 
         <label htmlFor="reason">Motif</label>
-        <textarea id="reason" rows="4" value={reason} onChange={e => setReason(e.target.value)} />
+        <textarea id="reason" rows="4" maxLength="500" value={reason} onChange={e => setReason(e.target.value)} />
 
-        <label htmlFor="file">Justificatif (facultatif)</label>
+        <label htmlFor="file">Justificatif (facultatif, PDF ou image)</label>
         <input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setFile(e.target.files[0])} />
+        {request?.piece_justificative && (
+          <p className="note">Un justificatif est déjà joint. Choisissez un fichier seulement pour le remplacer.</p>
+        )}
 
         {error && <p className="error" role="alert">{error}</p>}
 
         <div className="actions">
-          <button className="button" type="submit">Envoyer la demande</button>
+          <button className="button" type="submit" disabled={sending}>
+            {request ? 'Enregistrer' : 'Envoyer la demande'}
+          </button>
           <button className="button secondary" type="button" onClick={onCancel}>Annuler</button>
         </div>
       </form>

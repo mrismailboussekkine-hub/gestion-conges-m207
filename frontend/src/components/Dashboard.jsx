@@ -1,55 +1,91 @@
+import { useState } from 'react';
 import YearStrip from './YearStrip.jsx';
-import { ANNEE, JOURS_ACQUIS, classesStatut } from '../data.js';
+import { EN_ATTENTE, classesStatut } from '../statuts.js';
 import { ecrireJours, formatDate } from '../dates.js';
 
-export default function Dashboard({ employee, requests, message, onNew }) {
-  const pending = requests.filter(r => r.statut === 'En attente').length;
-  const accepted = requests.filter(r => r.statut === 'Acceptée');
-  const refused = requests.filter(r => r.statut === 'Refusée').length;
-  const solde = JOURS_ACQUIS - accepted.reduce((total, r) => total + r.nbj_dem, 0);
+export default function Dashboard({ employee, requests, soldes, message, error, onNew, onEdit, onDelete }) {
+  const [toDelete, setToDelete] = useState(null);
+
+  // Laravel envoie l'année la plus récente en premier
+  const annee = soldes.length > 0 ? soldes[0].annee : new Date().getFullYear();
+
+  function count(statut) {
+    return requests.filter(r => r.statut === statut).length;
+  }
+
+  function confirmDelete(request) {
+    setToDelete(null);
+    onDelete(request);
+  }
 
   return (
     <>
       {message && <p className="success" role="status">{message}</p>}
+      {error && <p className="error top" role="alert">{error}</p>}
 
       <header className="page-header">
         <div>
           <h1>Bonjour {employee.prenom}</h1>
-          <p className="balance">Solde restant : <strong>{ecrireJours(solde)}</strong> sur {JOURS_ACQUIS} pour {ANNEE}</p>
+          {soldes.filter(s => s.annee === annee).map(s => (
+            <p key={s.id_type} className="balance">
+              Solde {s.libelle_type.toLowerCase()} {annee} : <strong>{ecrireJours(s.nbj)}</strong>
+            </p>
+          ))}
         </div>
         <button className="button" onClick={onNew}>Nouvelle demande</button>
       </header>
 
-      <YearStrip requests={requests} />
+      <YearStrip requests={requests} annee={annee} />
 
       <dl className="counts">
         <div><dt>Demandes déposées</dt><dd>{requests.length}</dd></div>
-        <div><dt>En attente</dt><dd>{pending}</dd></div>
-        <div><dt>Acceptées</dt><dd>{accepted.length}</dd></div>
-        <div><dt>Refusées</dt><dd>{refused}</dd></div>
+        <div><dt>En attente</dt><dd>{count(EN_ATTENTE)}</dd></div>
+        <div><dt>Acceptées</dt><dd>{count('Acceptée')}</dd></div>
+        <div><dt>Refusées</dt><dd>{count('Refusée')}</dd></div>
       </dl>
 
       <section>
         <h2>Mes demandes</h2>
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr><th>Type</th><th>Du</th><th>Au</th><th>Durée</th><th>Statut</th></tr>
-            </thead>
-            <tbody>
-              {requests.map(r => (
-                <tr key={r.id_demande}>
-                  <td>{r.libelle_type}</td>
-                  <td>{formatDate(r.date_debut)}</td>
-                  <td>{formatDate(r.date_fin)}</td>
-                  <td>{ecrireJours(r.nbj_dem)}</td>
-                  <td><span className={'status ' + classesStatut[r.statut]}>{r.statut}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="note">Demandes et solde de démonstration, en attendant l'API du Sprint 3.</p>
+        {requests.length === 0 ? (
+          <p>Aucune demande pour l'instant. Cliquez sur « Nouvelle demande » pour en envoyer une.</p>
+        ) : (
+          <>
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Type</th><th>Du</th><th>Au</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  {requests.map(r => (
+                    <tr key={r.id_demande}>
+                      <td>{r.libelle_type}</td>
+                      <td>{formatDate(r.date_debut)}</td>
+                      <td>{formatDate(r.date_fin)}</td>
+                      <td>{ecrireJours(r.nbj_dem)}</td>
+                      <td><span className={'status ' + classesStatut[r.statut]}>{r.statut}</span></td>
+                      <td className="row-actions">
+                        {r.statut !== EN_ATTENTE && <span className="locked">Verrouillée</span>}
+                        {r.statut === EN_ATTENTE && toDelete !== r.id_demande && (
+                          <>
+                            <button className="link" onClick={() => onEdit(r)}>Modifier</button>
+                            <button className="link danger" onClick={() => setToDelete(r.id_demande)}>Supprimer</button>
+                          </>
+                        )}
+                        {r.statut === EN_ATTENTE && toDelete === r.id_demande && (
+                          <>
+                            <button className="link danger" onClick={() => confirmDelete(r)}>Oui, supprimer</button>
+                            <button className="link" onClick={() => setToDelete(null)}>Annuler</button>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="note">Une demande acceptée ou refusée ne peut plus être modifiée ni supprimée.</p>
+          </>
+        )}
       </section>
     </>
   );

@@ -12,5 +12,5 @@ export function nombreDeJours(debut, fin) {
 }
 
 export function ecrireJours(nombre) {
-  return nombre + (nombre > 1 ? ' jours' : ' jour');
+  return nombre.toLocaleString('fr-FR') + (nombre >= 2 ? ' jours' : ' jour');
 }
