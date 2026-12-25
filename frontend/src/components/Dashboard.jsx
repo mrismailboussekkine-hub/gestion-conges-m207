@@ -29,6 +29,7 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
           {soldes.filter(s => s.annee === annee).map(s => (
             <p key={s.id_type} className="balance">
               Solde {s.libelle_type.toLowerCase()} {annee} : <strong>{ecrireJours(s.nbj)}</strong>
+              {s.en_attente > 0 && <>, dont {s.en_attente} en attente</>}
             </p>
           ))}
         </div>
@@ -62,7 +63,10 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
                       <td>{formatDate(r.date_debut)}</td>
                       <td>{formatDate(r.date_fin)}</td>
                       <td>{ecrireJours(r.nbj_dem)}</td>
-                      <td><span className={'status ' + classesStatut[r.statut]}>{r.statut}</span></td>
+                      <td>
+                        <span className={'status ' + classesStatut[r.statut]}>{r.statut}</span>
+                        {r.commentaire && <p className="comment">RH : {r.commentaire}</p>}
+                      </td>
                       <td className="row-actions">
                         {r.statut !== EN_ATTENTE && <span className="locked">Verrouillée</span>}
                         {r.statut === EN_ATTENTE && toDelete !== r.id_demande && (

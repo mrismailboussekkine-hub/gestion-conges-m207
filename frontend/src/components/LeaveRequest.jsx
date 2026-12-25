@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ecrireJours, nombreDeJours } from '../dates.js';
 
 // Sans "request" : nouvelle demande. Avec "request" : modification.
-export default function LeaveRequest({ request, types, onSubmit, onCancel }) {
+export default function LeaveRequest({ request, types, soldes, onSubmit, onCancel }) {
   const [type, setType] = useState(request ? request.id_type : types[0]?.id_type);
   const [start, setStart] = useState(request ? request.date_debut : '');
   const [end, setEnd] = useState(request ? request.date_fin : '');
@@ -54,6 +54,13 @@ export default function LeaveRequest({ request, types, onSubmit, onCancel }) {
         <select id="type" value={type} onChange={e => setType(e.target.value)}>
           {types.map(t => <option key={t.id_type} value={t.id_type}>{t.libelle_type}</option>)}
         </select>
+        {soldes.filter(s => s.id_type === Number(type)).map(s => (
+          <p key={s.annee} className="note">
+            Solde {s.annee} : {ecrireJours(s.nbj)}
+            {s.en_attente > 0 && <>, dont {s.en_attente} en attente{request && ' (avec cette demande)'}</>}.
+            {!request && <> Vous pouvez demander {ecrireJours(Math.max(s.nbj - s.en_attente, 0))}.</>}
+          </p>
+        ))}
 
         <div className="dates">
           <div>

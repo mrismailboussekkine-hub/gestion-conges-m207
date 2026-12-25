@@ -433,6 +433,78 @@ td {
   color: var(--gris);
 }
 
+.comment {
+  max-width: 260px;
+  margin: 4px 0 0 20px;
+  color: var(--gris);
+  font-size: 14px;
+}
+
+/* Espace RH */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 24px;
+}
+
+.filters button {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--gris);
+}
+
+.filters button:hover {
+  color: var(--texte);
+}
+
+.filters button.active {
+  border-bottom-color: var(--attente);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.detail > td {
+  padding: 20px 24px 28px;
+  background: var(--fond);
+}
+
+.detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 24px;
+  margin: 0;
+}
+
+.detail dt {
+  color: var(--gris);
+}
+
+.detail dd {
+  margin: 0;
+}
+
+.detail textarea {
+  max-width: 560px;
+}
+
+.detail .actions {
+  margin-top: 16px;
+}
+
+.button.refuse {
+  border-color: var(--refusee);
+  background: #fff;
+  color: #a93529;
+}
+
+.button.refuse:hover {
+  background: #fbeceb;
+}
+
 /* Formulaire de demande */
 
 .request-form {
@@ -542,5 +614,17 @@ td {
 
   .dates {
     grid-template-columns: 1fr;
+  }
+
+  /* Le tableau défile, mais le détail reste visible */
+  .detail > td {
+    padding: 16px 0 24px;
+  }
+
+  .detail-content {
+    position: sticky;
+    left: 0;
+    width: calc(100vw - 40px);
+    padding: 0 16px;
   }
 }

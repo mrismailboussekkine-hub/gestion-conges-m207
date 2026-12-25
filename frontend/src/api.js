@@ -58,6 +58,10 @@ export function getDemandes() {
   return request('GET', '/demandes');
 }
 
+export function getDemande(id) {
+  return request('GET', '/demandes/' + id);
+}
+
 export function createDemande(formData) {
   return request('POST', '/demandes', formData);
 }
@@ -70,4 +74,25 @@ export function updateDemande(id, formData) {
 
 export function deleteDemande(id) {
   return request('DELETE', '/demandes/' + id);
+}
+
+export function envoyerDecision(id, decision, commentaire) {
+  return request('PATCH', '/demandes/' + id + '/decision', { decision, commentaire });
+}
+
+// Le fichier est protégé : on le demande avec le token, puis le navigateur le télécharge
+export async function telechargerJustificatif(demande) {
+  const response = await fetch(API_URL + '/demandes/' + demande.id_demande + '/justificatif', {
+    headers: { Accept: 'application/json', Authorization: 'Bearer ' + localStorage.getItem('token') }
+  });
+  if (!response.ok) {
+    throw new Error('Le justificatif est introuvable.');
+  }
+
+  const url = URL.createObjectURL(await response.blob());
+  const lien = document.createElement('a');
+  lien.href = url;
+  lien.download = 'justificatif_' + demande.id_demande + '.' + demande.piece_justificative.split('.').pop();
+  lien.click();
+  URL.revokeObjectURL(url);
 }

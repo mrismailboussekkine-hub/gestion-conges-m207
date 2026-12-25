@@ -3,6 +3,7 @@ import Login from './components/Login.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import LeaveRequest from './components/LeaveRequest.jsx';
+import RhRequests from './components/RhRequests.jsx';
 import { createDemande, deleteDemande, getDemandes, getSoldes, getTypes, getUser, logout, updateDemande } from './api.js';
 import { formatDate } from './dates.js';
 
@@ -31,20 +32,20 @@ export default function App() {
 
   async function openSession(user) {
     try {
-      const [listeTypes, mesSoldes] = await Promise.all([getTypes(), getSoldes()]);
-      setTypes(listeTypes);
-      setSoldes(mesSoldes);
+      setTypes(await getTypes());
       await loadRequests(user);
     } catch (err) {
       setError(err.message);
     }
+    setPage(user.role === 'rh' ? 'rh' : 'dashboard');
     setEmployee(user);
   }
 
   // Le RH et le responsable reçoivent aussi les demandes des autres : ici on garde les siennes
   async function loadRequests(user) {
-    const liste = await getDemandes();
+    const [liste, mesSoldes] = await Promise.all([getDemandes(), getSoldes()]);
     setRequests(liste.filter(r => r.employe.cin === user.cin));
+    setSoldes(mesSoldes);
   }
 
   function goTo(newPage, request = null) {
@@ -116,10 +117,12 @@ export default function App() {
             key={editing ? editing.id_demande : 'nouvelle'}
             request={editing}
             types={types}
+            soldes={soldes}
             onSubmit={saveRequest}
             onCancel={() => goTo('dashboard')}
           />
         )}
+        {page === 'rh' && <RhRequests employee={employee} />}
       </main>
     </div>
   );
