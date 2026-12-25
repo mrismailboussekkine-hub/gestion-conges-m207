@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
 
         DB::table('type_employe')->insert([
             ['id_type_emp' => 1, 'type_emp' => 'Cadre', 'nb_par_mois' => 2],
-            ['id_type_emp' => 2, 'type_emp' => 'Employé', 'nb_par_mois' => 2],
+            ['id_type_emp' => 2, 'type_emp' => 'Employé', 'nb_par_mois' => 1.5],
         ]);
 
         DB::table('type_conge')->insert([
@@ -28,45 +28,55 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $employes = [
-            ['AA111111', 'Hamdach', 'Oumaima', 'oumaima.hamdach', 'employe', 1, 2],
-            ['AA222222', 'Alalou', 'Aya', 'aya.alalou', 'employe', 1, 2],
-            ['AA333333', 'Haoun', 'Youssra', 'youssra.haoun', 'employe', 1, 2],
-            ['AA444444', 'Rhazali', 'Anas', 'anas.rhazali', 'admin', 1, 2],
-            ['AA555555', 'Arjaoui', 'Meryem', 'meryem.arjaoui', 'rh', 2, 2],
-            ['AA666666', 'Bouskine', 'Ismail', 'ismail.bouskine', 'responsable', 1, 1],
+            ['AA111111', 'Hamdach', 'Oumaima', 'non', 'oumaima.hamdach', 'employe', 1, 2],
+            ['AA222222', 'Alalou', 'Aya', 'non', 'aya.alalou', 'employe', 1, 2],
+            ['AA333333', 'Haoun', 'Youssra', 'non', 'youssra.haoun', 'employe', 1, 2],
+            ['AA444444', 'Rhazali', 'Anas', 'non', 'anas.rhazali', 'admin', 1, 2],
+            ['AA555555', 'Arjaoui', 'Meryem', 'non', 'meryem.arjaoui', 'rh', 2, 2],
+            ['AA666666', 'Bouskine', 'Ismail', 'oui', 'ismail.bouskine', 'employe', 1, 1],
         ];
 
-        foreach ($employes as [$cin, $nom, $prenom, $login, $role, $service, $type]) {
+        foreach ($employes as [$cin, $nom, $prenom, $responsable, $login, $role, $service, $type]) {
             Employee::create([
                 'cin' => $cin,
                 'nom' => $nom,
                 'prenom' => $prenom,
+                'responsable' => $responsable,
                 'login' => $login,
                 'password' => '123456',
-                'role' => $role,
                 'adresse' => 'Casablanca',
                 'date_naiss' => '2004-01-01',
                 'date_deb' => '2026-12-23',
                 'nom_entite' => 'Siege',
+                'role' => $role,
                 'id_service' => $service,
                 'id_type_emp' => $type,
-            ]);
-
-            DB::table('solde_conge')->insert([
-                'nbj' => 22,
-                'annee' => 2027,
-                'date_dernier_mise_a_jour' => '2026-12-24',
-                'cin_employe' => $cin,
             ]);
         }
 
         DB::table('conge')->insert([
-            'nbj_dem' => 5,
-            'date_debut' => '2027-01-04',
-            'date_fin' => '2027-01-08',
-            'motif' => 'Congé annuel',
-            'cin_employe' => 'AA111111',
-            'id_type' => 1,
+            ['id_demande' => 1, 'nbj_dem' => 5, 'date_debut' => '2027-01-11', 'date_fin' => '2027-01-15', 'motif' => 'Voyage en famille', 'statut' => 'Acceptée', 'cin_employe' => 'AA111111', 'id_type' => 1],
+            ['id_demande' => 2, 'nbj_dem' => 1, 'date_debut' => '2027-03-04', 'date_fin' => '2027-03-04', 'motif' => 'Rendez-vous administratif', 'statut' => 'Refusée', 'cin_employe' => 'AA111111', 'id_type' => 3],
+            ['id_demande' => 3, 'nbj_dem' => 5, 'date_debut' => '2027-05-10', 'date_fin' => '2027-05-14', 'motif' => 'Repos', 'statut' => 'En attente', 'cin_employe' => 'AA111111', 'id_type' => 1],
+            ['id_demande' => 4, 'nbj_dem' => 12, 'date_debut' => '2027-08-02', 'date_fin' => '2027-08-13', 'motif' => 'Vacances d\'été', 'statut' => 'En attente', 'cin_employe' => 'AA222222', 'id_type' => 1],
+        ]);
+
+        // Solde annuel = nb_par_mois x 12, moins les congés acceptés
+        $soldes = ['AA111111' => 13, 'AA222222' => 18, 'AA333333' => 18, 'AA444444' => 18, 'AA555555' => 18, 'AA666666' => 24];
+
+        foreach ($soldes as $cin => $nbj) {
+            DB::table('solde_conge')->insert([
+                'nbj' => $nbj,
+                'DateDernier_Mise_Jour' => '2026-12-24',
+                'annee' => 2027,
+                'cin_employe' => $cin,
+                'id_type' => 1,
+            ]);
+        }
+
+        DB::table('historique_conge')->insert([
+            ['cin_employe' => 'AA111111', 'type_conge' => 'Annuel', 'nbj_conge' => 5, 'date_deb_conge' => '2027-01-11', 'decision' => 'Acceptée', 'commentaire' => 'Bon congé', 'date_decision' => '2026-12-24 10:00:00', 'cin_validateur' => 'AA555555', 'id_demande' => 1],
+            ['cin_employe' => 'AA111111', 'type_conge' => 'Exceptionnel', 'nbj_conge' => 1, 'date_deb_conge' => '2027-03-04', 'decision' => 'Refusée', 'commentaire' => 'Justificatif manquant', 'date_decision' => '2026-12-24 10:05:00', 'cin_validateur' => 'AA555555', 'id_demande' => 2],
         ]);
     }
 }

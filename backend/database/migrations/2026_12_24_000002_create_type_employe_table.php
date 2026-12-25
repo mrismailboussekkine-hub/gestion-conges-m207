@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('type_employe', function (Blueprint $table) {
             $table->integer('id_type_emp')->autoIncrement();
             $table->string('type_emp', 50);
-            $table->integer('nb_par_mois');
+            $table->decimal('nb_par_mois', 4, 1);
             $table->timestamps();
         });
     }

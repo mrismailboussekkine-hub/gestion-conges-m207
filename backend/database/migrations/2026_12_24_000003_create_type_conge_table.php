@@ -12,6 +12,7 @@ return new class extends Migration
             $table->integer('id_type')->autoIncrement();
             $table->string('libelle_type', 100);
             $table->string('description')->nullable();
+            $table->decimal('prix_type', 10, 2)->nullable();
             $table->timestamps();
         });
     }
