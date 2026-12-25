@@ -30,6 +30,11 @@ Compte de test : `oumaima.hamdach` avec le mot de passe `123456`.
 | `src/components/Dashboard.jsx` | Solde, compteurs et liste des demandes |
 | `src/components/YearStrip.jsx` | Les congés placés sur l'année |
 | `src/components/LeaveRequest.jsx` | Formulaire pour créer ou modifier une demande |
+| `src/components/RhRequests.jsx` | Espace RH, et « Mon équipe » pour le responsable |
+| `src/components/Statistics.jsx` | Statistiques du RH |
+| `src/components/Administration.jsx` | Onglets de l'administrateur |
+| `src/components/AdminList.jsx` | Liste et formulaire pour les employés, les services et les types |
+| `src/components/Balances.jsx` | Soldes de tous les employés |
 
 ## Règles des demandes
 

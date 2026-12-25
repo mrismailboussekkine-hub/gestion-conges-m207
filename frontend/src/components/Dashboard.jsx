@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import YearStrip from './YearStrip.jsx';
 import { EN_ATTENTE, classesStatut } from '../statuts.js';
-import { ecrireJours, formatDate } from '../dates.js';
+import { choisirAnnee, ecrireJours, formatDate } from '../dates.js';
 
 export default function Dashboard({ employee, requests, soldes, message, error, onNew, onEdit, onDelete }) {
   const [toDelete, setToDelete] = useState(null);
 
-  // Laravel envoie l'année la plus récente en premier
-  const annee = soldes.length > 0 ? soldes[0].annee : new Date().getFullYear();
+  const annees = [...new Set(soldes.map(s => s.annee))];
+  const [annee, setAnnee] = useState(choisirAnnee(annees, new Date().getFullYear()));
 
   function count(statut) {
     return requests.filter(r => r.statut === statut).length;
@@ -36,6 +36,14 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
         <button className="button" onClick={onNew}>Nouvelle demande</button>
       </header>
 
+      {annees.length > 1 && (
+        <div className="year-choice above">
+          <label htmlFor="annee">Année</label>
+          <select id="annee" value={annee} onChange={e => setAnnee(Number(e.target.value))}>
+            {annees.map(a => <option key={a} value={a}>{a}</option>)}
+          </select>
+        </div>
+      )}
       <YearStrip requests={requests} annee={annee} />
 
       <dl className="counts">

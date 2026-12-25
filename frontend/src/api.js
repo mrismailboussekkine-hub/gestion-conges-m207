@@ -22,7 +22,9 @@ async function request(method, route, body) {
 
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.message);
+    // Si plusieurs champs sont faux, Laravel envoie un message pour chacun dans "errors"
+    const messages = data.errors ? Object.values(data.errors).flat() : [data.message];
+    throw new Error(messages.join(' '));
   }
   return data;
 }
@@ -74,6 +76,27 @@ export function updateDemande(id, formData) {
 
 export function deleteDemande(id) {
   return request('DELETE', '/demandes/' + id);
+}
+
+export function getStatistiques(annee) {
+  return request('GET', '/statistiques' + (annee ? '?annee=' + annee : ''));
+}
+
+// Administration : les mêmes fonctions pour les employés, les services, les types et les soldes
+export function lister(route) {
+  return request('GET', '/' + route);
+}
+
+export function ajouter(route, data) {
+  return request('POST', '/' + route, data);
+}
+
+export function modifier(route, id, data) {
+  return request('PUT', '/' + route + '/' + id, data);
+}
+
+export function supprimer(route, id) {
+  return request('DELETE', '/' + route + '/' + id);
 }
 
 export function envoyerDecision(id, decision, commentaire) {

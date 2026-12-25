@@ -4,6 +4,21 @@ const roles = {
   admin: 'Administrateur'
 };
 
+// Chaque rôle a ses pages, puis tout le monde a son tableau de bord
+function pagesDe(employee) {
+  const pages = [];
+  if (employee.role === 'admin') {
+    pages.push(['admin', 'Administration']);
+  }
+  if (employee.role === 'rh') {
+    pages.push(['rh', 'Espace RH'], ['stats', 'Statistiques']);
+  } else if (employee.responsable === 'oui') {
+    pages.push(['equipe', 'Mon équipe']);
+  }
+  pages.push(['dashboard', 'Tableau de bord'], ['request', 'Demande de congé']);
+  return pages;
+}
+
 export default function Sidebar({ employee, page, onNavigate, onLogout }) {
   const isManager = employee.role === 'employe' && employee.responsable === 'oui';
 
@@ -11,17 +26,11 @@ export default function Sidebar({ employee, page, onNavigate, onLogout }) {
     <aside className="sidebar">
       <p className="brand">GestCongés</p>
       <nav>
-        {employee.role === 'rh' && (
-          <button className={page === 'rh' ? 'active' : ''} onClick={() => onNavigate('rh')}>
-            Espace RH
+        {pagesDe(employee).map(([nom, texte]) => (
+          <button key={nom} className={page === nom ? 'active' : ''} onClick={() => onNavigate(nom)}>
+            {texte}
           </button>
-        )}
-        <button className={page === 'dashboard' ? 'active' : ''} onClick={() => onNavigate('dashboard')}>
-          Tableau de bord
-        </button>
-        <button className={page === 'request' ? 'active' : ''} onClick={() => onNavigate('request')}>
-          Demande de congé
-        </button>
+        ))}
       </nav>
       <div className="account">
         <p>
