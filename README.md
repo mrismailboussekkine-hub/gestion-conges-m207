@@ -13,15 +13,12 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 
 ## Fonctionnalités
 
-| Fonctionnalité | État |
+| Acteur | Ce qu'il peut faire |
 |---|---|
-| Connexion selon le rôle : employé, responsable, RH, administrateur | Prête |
-| Déposer, consulter, modifier et supprimer une demande | Prête |
-| Consulter son solde | Prête |
-| Vérifier que les jours demandés ne dépassent pas le solde | Prête |
-| Accepter ou refuser une demande (RH), mise à jour du solde et de l'historique | Prête |
-| Demandes de l'équipe (responsable) | À faire |
-| Gérer les comptes et les rôles (administrateur) | À faire |
+| Tous | Se connecter, déposer une demande, la modifier ou la supprimer si elle est « En attente », voir son solde et les réponses |
+| Responsable | Consulter les demandes de son service |
+| RH | Accepter ou refuser les demandes, voir l'historique et les statistiques |
+| Administrateur | Gérer les employés, les rôles, les services, les types et les soldes |
 
 ## Organisation du dépôt
 
@@ -30,12 +27,17 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 | `frontend/` | Application React |
 | `backend/` | API Laravel |
 | `database/` | Script SQL des 7 tables et données de test |
-| `documentation/` | Cahier des charges, maquettes, MCD, MLD, cas d'utilisation, contrat API |
+| `documentation/` | Conception, contrat API, guide, tests et déploiement |
+| `.github/workflows/` | Intégration continue : tests à chaque modification |
 
 ## Documentation
 
 - [Plan des Sprints](documentation/Plan_des_Sprints.md) : qui fait quoi et dans quelle branche
 - [Guide Git](documentation/Guide_Git.md) : comment envoyer son travail
+- [Guide d'utilisation](documentation/Guide_utilisation.md)
+- [Contrat API](documentation/Contrat_API.md)
+- [Rapport de tests](documentation/Rapport_de_tests.md)
+- [Plan de déploiement](documentation/Plan_de_deploiement.md)
 - [Cahier des charges](documentation/Cahier_des_charges_Gestion_Conges.pdf)
 - [Maquettes](documentation/Maquettes_Gestion_Conges.pdf)
 

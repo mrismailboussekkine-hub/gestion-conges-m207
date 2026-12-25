@@ -28,6 +28,17 @@ L'adresse `http://10.231.0.125:8000/api` marche seulement si Aya et Anas sont su
 | GET | `/demandes/{id}/justificatif` | Télécharger le justificatif | Connecté, selon les droits | Prêt |
 | PATCH | `/demandes/{id}/decision` | Accepter ou refuser | RH | Prêt |
 | GET | `/soldes-conges` | Soldes de l'employé connecté | Connecté | Prêt |
+| GET | `/statistiques?annee=2027` | Statistiques d'une année | RH | Prêt |
+| GET, POST | `/employes` | Liste, ajout d'un employé | Administrateur | Prêt |
+| PUT, DELETE | `/employes/{cin}` | Modifier, supprimer un employé | Administrateur | Prêt |
+| GET, POST | `/services` | Liste, ajout d'un service | Administrateur | Prêt |
+| PUT, DELETE | `/services/{id}` | Modifier, supprimer un service | Administrateur | Prêt |
+| GET, POST | `/types-employes` | Liste, ajout d'un type d'employé | Administrateur | Prêt |
+| PUT, DELETE | `/types-employes/{id}` | Modifier, supprimer un type d'employé | Administrateur | Prêt |
+| POST | `/types-conges` | Ajout d'un type de congé | Administrateur | Prêt |
+| PUT, DELETE | `/types-conges/{id}` | Modifier, supprimer un type de congé | Administrateur | Prêt |
+| GET, POST | `/soldes-employes` | Tous les soldes, création d'une année (`annee`) | Administrateur | Prêt |
+| PUT | `/soldes-employes/{id}` | Modifier un solde (`nbj`) | Administrateur | Prêt |
 
 On utilise `/demandes` et pas `/conges`, comme dans le sujet. On utilise une seule route `/decision`, pas `/accepter` et `/refuser`.
 
@@ -158,7 +169,7 @@ Réponse 422 si un champ est faux :
 | 200 | Demande modifiée ou supprimée |
 | 403 | La demande appartient à un autre employé |
 | 404 | La demande n'existe pas |
-| 422 | La demande est déjà acceptée ou refusée, un champ est faux, ou le solde est insuffisant |
+| 422 | La demande est déjà acceptée ou refusée, un champ est faux, le solde est insuffisant, ou l'employé a déjà une demande pour ces jours |
 
 ### Règle du solde
 
@@ -202,3 +213,11 @@ Réponse 422 si un champ est faux :
   }
 ]
 ```
+
+## 10. Règles de l'administration
+
+- Un nouvel employé reçoit un solde pour chaque année déjà ouverte : `nb_par_mois` x 12.
+- Mot de passe vide dans une modification : l'ancien est gardé. Le mot de passe n'est jamais renvoyé par l'API.
+- L'administrateur ne peut pas supprimer son compte ni enlever son propre rôle.
+- Un employé qui a des demandes ou des décisions ne peut pas être supprimé.
+- Un service ou un type utilisé ne peut pas être supprimé.
