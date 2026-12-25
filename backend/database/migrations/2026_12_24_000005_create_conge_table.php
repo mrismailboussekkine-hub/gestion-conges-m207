@@ -15,7 +15,7 @@ return new class extends Migration
             $table->date('date_fin');
             $table->text('motif')->nullable();
             $table->string('piece_justificative')->nullable();
-            $table->string('statut', 30)->nullable()->default('En attente');
+            $table->string('statut', 30)->default('En attente');
             $table->string('cin_employe', 8);
             $table->integer('id_type');
             $table->timestamps();

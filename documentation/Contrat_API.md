@@ -16,16 +16,17 @@ L'adresse `http://10.231.0.125:8000/api` marche seulement si Aya et Anas sont su
 
 | Méthode | Route | Fonction | Qui | État |
 |---|---|---|---|---|
-| POST | `/login` | Connexion | Tous | Sprint 2, prêt |
-| POST | `/logout` | Déconnexion | Connecté | Sprint 2, prêt |
-| GET | `/user` | Profil connecté | Connecté | Sprint 2, prêt |
-| GET | `/types-conges` | Liste des types pour le formulaire | Connecté | Sprint 3 |
-| GET | `/demandes` | Liste des demandes autorisées | Connecté | Sprint 3 |
-| POST | `/demandes` | Créer une demande | Connecté | Sprint 3 |
-| GET | `/demandes/{id}` | Voir une demande | Connecté, selon les droits | Sprint 3 |
-| PUT | `/demandes/{id}` | Modifier sa demande « En attente » | Employé | Sprint 3 |
+| POST | `/login` | Connexion | Tous | Prêt |
+| POST | `/logout` | Déconnexion | Connecté | Prêt |
+| GET | `/user` | Profil connecté | Connecté | Prêt |
+| GET | `/types-conges` | Liste des types pour le formulaire | Connecté | Prêt |
+| GET | `/demandes` | Liste des demandes autorisées | Connecté | Prêt |
+| POST | `/demandes` | Créer une demande | Connecté | Prêt |
+| GET | `/demandes/{id}` | Voir une demande | Connecté, selon les droits | Prêt |
+| PUT | `/demandes/{id}` | Modifier sa demande « En attente » | Auteur de la demande | Prêt |
+| DELETE | `/demandes/{id}` | Supprimer sa demande « En attente » | Auteur de la demande | Prêt |
 | PATCH | `/demandes/{id}/decision` | Accepter ou refuser | RH | Sprint 4 |
-| GET | `/soldes-conges` | Solde de l'employé connecté | Connecté | Sprint 4 |
+| GET | `/soldes-conges` | Soldes de l'employé connecté | Connecté | Prêt |
 
 On utilise `/demandes` et pas `/conges`, comme dans le sujet. On utilise une seule route `/decision`, pas `/accepter` et `/refuser`.
 
@@ -51,6 +52,7 @@ Réponse 200 :
     "prenom": "Oumaima",
     "login": "oumaima.hamdach",
     "role": "employe",
+    "responsable": "non",
     "nom_entite": "Siege",
     "id_service": 1,
     "id_type_emp": 2
@@ -69,14 +71,14 @@ Réponse 401 si le login ou le mot de passe est faux :
 
 ## 4. Les rôles
 
-React lit `employee.role` après la connexion :
+React lit `employee.role` et `employee.responsable` après la connexion :
 
-| Valeur | Compte | Espace à afficher |
+| Champ | Compte | Espace à afficher |
 |---|---|---|
-| `employe` | Employé | Son solde et ses demandes |
-| `responsable` | Responsable | Ses demandes et celles de son équipe |
-| `rh` | RH | Toutes les demandes, avec Accepter et Refuser |
-| `admin` | Administrateur | Gestion des comptes |
+| `role` = `employe` | Employé | Son solde et ses demandes |
+| `responsable` = `oui` | Responsable | Ses demandes et celles de son service |
+| `role` = `rh` | RH | Toutes les demandes, avec Accepter et Refuser |
+| `role` = `admin` | Administrateur | Gestion des comptes |
 
 React cache ou affiche les pages. Laravel vérifie quand même les droits à chaque requête.
 
@@ -139,14 +141,23 @@ Réponse 422 si un champ est faux :
     "motif": "Congé annuel",
     "piece_justificative": null,
     "statut": "En attente",
-    "commentaire": null,
-    "date_decision": null,
     "employe": { "cin": "AA111111", "nom": "Hamdach", "prenom": "Oumaima" }
   }
 ]
 ```
 
-`statut` a trois valeurs : `En attente`, `Acceptée`, `Refusée`.
+`statut` a trois valeurs : `En attente`, `Acceptée`, `Refusée`. Le commentaire et la date de décision seront ajoutés au Sprint 4.
+
+### Modifier ou supprimer
+
+`PUT /demandes/{id}` prend les mêmes champs que la création. Pour envoyer un fichier, React fait un `POST` avec `_method=PUT`.
+
+| Réponse | Cas |
+|---|---|
+| 200 | Demande modifiée ou supprimée |
+| 403 | La demande appartient à un autre employé |
+| 404 | La demande n'existe pas |
+| 422 | La demande est déjà acceptée ou refusée, ou un champ est faux |
 
 ## 8. Accepter ou refuser
 
@@ -167,14 +178,18 @@ Réponse 422 si un champ est faux :
 | 403 | L'utilisateur n'est pas RH, ou c'est sa propre demande |
 | 422 | La demande est déjà traitée |
 
-## 9. Solde
+## 9. Soldes
 
-`GET /soldes-conges`
+`GET /soldes-conges` renvoie une ligne par type de congé, l'année la plus récente en premier :
 
 ```json
-{
-  "annee": 2027,
-  "nbj": 22,
-  "date_dernier_mise_a_jour": "2026-12-24"
-}
+[
+  {
+    "id_type": 1,
+    "libelle_type": "Annuel",
+    "nbj": 13,
+    "annee": 2027,
+    "DateDernier_Mise_Jour": "2026-12-24"
+  }
+]
 ```

@@ -10,13 +10,15 @@ return new class extends Migration
     {
         Schema::create('historique_conge', function (Blueprint $table) {
             $table->integer('id_historique')->autoIncrement();
-            $table->integer('nbj_conge')->nullable();
-            $table->date('date_deb_conge')->nullable();
+            $table->string('cin_employe', 8);
+            $table->string('type_conge', 100);
+            $table->decimal('nbj_conge', 5, 1);
+            $table->date('date_deb_conge');
             $table->string('decision', 30)->nullable();
             $table->text('commentaire')->nullable();
             $table->dateTime('date_decision')->nullable();
             $table->string('cin_validateur', 8)->nullable();
-            $table->integer('id_demande');
+            $table->integer('id_demande')->unique();
             $table->timestamps();
 
             $table->foreign('id_demande')->references('id_demande')->on('conge');

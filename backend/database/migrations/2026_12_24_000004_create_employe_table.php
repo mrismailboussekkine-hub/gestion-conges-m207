@@ -12,13 +12,14 @@ return new class extends Migration
             $table->string('cin', 8)->primary();
             $table->string('nom', 50);
             $table->string('prenom', 50);
+            $table->string('responsable', 3)->default('non');
             $table->string('login', 50)->unique();
             $table->string('password');
-            $table->string('role', 30)->nullable()->default('employe');
             $table->string('adresse', 150)->nullable();
             $table->date('date_naiss')->nullable();
             $table->date('date_deb')->nullable();
             $table->string('nom_entite', 50)->nullable();
+            $table->string('role', 30)->default('employe');
             $table->integer('id_service');
             $table->integer('id_type_emp');
             $table->timestamps();
