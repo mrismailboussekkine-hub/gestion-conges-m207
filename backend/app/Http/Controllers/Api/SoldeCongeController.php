@@ -23,6 +23,8 @@ class SoldeCongeController extends Controller
             'libelle_type' => $solde->typeConge->libelle_type,
             'nbj' => $solde->nbj,
             'en_attente' => $solde->joursEnAttente(),
+            'pris' => $solde->joursPris(),
+            'acquis' => $solde->nbj + $solde->joursPris(),
             'annee' => $solde->annee,
             'DateDernier_Mise_Jour' => $solde->DateDernier_Mise_Jour,
         ]));

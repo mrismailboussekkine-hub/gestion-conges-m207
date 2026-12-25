@@ -158,7 +158,7 @@ Réponse 422 si un champ est faux :
 ]
 ```
 
-`statut` a trois valeurs : `En attente`, `Acceptée`, `Refusée`. `commentaire` et `date_decision` sont vides (`null`) avant la décision du RH. `GET /demandes/{id}` ajoute `soldes` : le solde de l'employé pour les années de la demande.
+`statut` a trois valeurs : `En attente`, `Acceptée`, `Refusée`. `commentaire`, `date_decision` et `validateur` sont vides (`null`) avant la décision du RH. `GET /demandes/{id}` ajoute `soldes` : le solde de l'employé pour les années de la demande.
 
 ### Modifier ou supprimer
 
@@ -208,6 +208,8 @@ Réponse 422 si un champ est faux :
     "libelle_type": "Annuel",
     "nbj": 13,
     "en_attente": 5,
+    "pris": 5,
+    "acquis": 18,
     "annee": 2027,
     "DateDernier_Mise_Jour": "2026-12-24"
   }

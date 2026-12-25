@@ -1,0 +1,16 @@
+@echo off
+cd /d "%~dp0"
+if exist "C:\wamp64\bin\php\php8.3.28\php.exe" set "PATH=C:\wamp64\bin\php\php8.3.28;%PATH%"
+
+if not exist backend\vendor goto manque
+if not exist frontend\node_modules goto manque
+
+start "Laravel" cmd /k "cd backend && php artisan serve"
+start "React" cmd /k "cd frontend && npm run dev"
+timeout /t 6 >nul
+start http://localhost:5173
+exit /b
+
+:manque
+echo Lancez d'abord 1_installer.bat
+pause

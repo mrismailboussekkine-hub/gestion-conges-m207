@@ -87,7 +87,8 @@ class DecisionApiTest extends TestCase
         $this->patchJson('/api/demandes/3/decision', ['decision' => 'Acceptée', 'commentaire' => 'Bon congé'])
             ->assertOk()
             ->assertJsonPath('demande.statut', 'Acceptée')
-            ->assertJsonPath('demande.commentaire', 'Bon congé');
+            ->assertJsonPath('demande.commentaire', 'Bon congé')
+            ->assertJsonPath('demande.validateur.nom', 'Arjaoui');
 
         $this->assertSame(8.0, $this->solde('AA111111'));
         $this->assertDatabaseHas('historique_conge', [
