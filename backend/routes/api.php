@@ -20,4 +20,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/demandes/{id}', [DemandeController::class, 'show']);
     Route::put('/demandes/{id}', [DemandeController::class, 'update']);
     Route::delete('/demandes/{id}', [DemandeController::class, 'destroy']);
+    Route::get('/demandes/{id}/justificatif', [DemandeController::class, 'justificatif']);
+    Route::patch('/demandes/{id}/decision', [DemandeController::class, 'decision'])->middleware('role:rh');
 });

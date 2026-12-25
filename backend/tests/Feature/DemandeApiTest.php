@@ -139,6 +139,11 @@ class DemandeApiTest extends TestCase
             ->json('demande.id_demande');
         $fichier = Conge::find($id)->piece_justificative;
         Storage::assertExists($fichier);
+        $this->get("/api/demandes/$id/justificatif")->assertOk();
+
+        $this->connecter('AA222222');
+        $this->get("/api/demandes/$id/justificatif")->assertForbidden();
+        $this->connecter('AA111111');
 
         $this->deleteJson("/api/demandes/$id")->assertOk();
         Storage::assertMissing($fichier);
@@ -159,6 +164,7 @@ class DemandeApiTest extends TestCase
         $this->getJson('/api/soldes-conges')->assertOk()
             ->assertJsonPath('0.libelle_type', 'Annuel')
             ->assertJsonPath('0.nbj', 13)
+            ->assertJsonPath('0.en_attente', 5)
             ->assertJsonPath('0.annee', 2027);
         $this->getJson('/api/types-conges')->assertOk()->assertJsonCount(3);
     }

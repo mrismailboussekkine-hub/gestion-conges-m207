@@ -13,8 +13,84 @@ class SoldeConge extends Model
 
     protected $fillable = ['nbj', 'DateDernier_Mise_Jour', 'annee', 'cin_employe', 'id_type'];
 
+    protected $casts = ['nbj' => 'float'];
+
     public function typeConge(): BelongsTo
     {
         return $this->belongsTo(TypeConge::class, 'id_type', 'id_type');
+    }
+
+    // Jours déjà demandés mais pas encore traités par le RH
+    public function joursEnAttente(?int $saufDemande = null): int
+    {
+        $demandes = Conge::where('cin_employe', $this->cin_employe)
+            ->where('id_type', $this->id_type)
+            ->where('statut', 'En attente')
+            ->get();
+
+        $total = 0;
+        foreach ($demandes as $demande) {
+            if ($demande->id_demande !== $saufDemande) {
+                $total += $demande->joursParAnnee()[$this->annee] ?? 0;
+            }
+        }
+
+        return $total;
+    }
+
+    // Un type de congé est limité s'il existe dans la table solde_conge (ici : Annuel)
+    public static function estLimite(int $idType): bool
+    {
+        return self::where('id_type', $idType)->exists();
+    }
+
+    public static function trouver(Conge $demande, int $annee): ?self
+    {
+        return self::where('cin_employe', $demande->cin_employe)
+            ->where('id_type', $demande->id_type)
+            ->where('annee', $annee)
+            ->first();
+    }
+
+    // Renvoie un message si le solde ne suffit pas, sinon null
+    public static function erreur(Conge $demande, bool $compterEnAttente): ?string
+    {
+        if (! self::estLimite($demande->id_type)) {
+            return null;
+        }
+
+        foreach ($demande->joursParAnnee() as $annee => $jours) {
+            $solde = self::trouver($demande, $annee);
+            if (! $solde) {
+                return "Il n'y a pas de solde pour l'année $annee.";
+            }
+
+            $disponible = $solde->nbj;
+            if ($compterEnAttente) {
+                $disponible -= $solde->joursEnAttente($demande->id_demande);
+            }
+            if ($jours > $disponible) {
+                $disponible = str_replace('.', ',', max($disponible, 0));
+
+                return "Solde insuffisant pour $annee. Jours demandés : $jours. Jours disponibles : $disponible.";
+            }
+        }
+
+        return null;
+    }
+
+    // Après l'accord du RH
+    public static function retirer(Conge $demande): void
+    {
+        if (! self::estLimite($demande->id_type)) {
+            return;
+        }
+
+        foreach ($demande->joursParAnnee() as $annee => $jours) {
+            $solde = self::trouver($demande, $annee);
+            $solde->nbj -= $jours;
+            $solde->DateDernier_Mise_Jour = now()->toDateString();
+            $solde->save();
+        }
     }
 }

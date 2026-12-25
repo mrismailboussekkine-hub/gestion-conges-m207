@@ -50,7 +50,7 @@ Anas attend les noms des tables de TASK-07 avant de créer les tables dans Larav
 |---|---|---|---|---|---|
 | 1 | TASK-12 – API accepter ou refuser | GSCON-52 | Anas | `feature/api-decision` | `backend/` |
 | 1 | TASK-15 – Interface RH | GSCON-55 | Youssra | `feature/interface-rh` | `frontend/` |
-| 1 | TASK-16 – Solde de congé | GSCON-56 | Omaima | `feature/solde-conge` | `backend/` et `database/` |
+| 1 | TASK-16 – Solde de congé | GSCON-56 | Omaima | `feature/api-decision` | `backend/` et `database/` |
 | 2 | TASK-13 – Relier React aux API | GSCON-53 | Aya | `feature/connexion-api` | `frontend/` |
 | 2 | TASK-14 – Historique des décisions | GSCON-54 | Meriem | `feature/historique` | `frontend/` |
 

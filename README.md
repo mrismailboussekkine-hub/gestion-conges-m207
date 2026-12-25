@@ -18,8 +18,9 @@ Application Web qui permet aux employés de déposer et suivre leurs demandes de
 | Connexion selon le rôle : employé, responsable, RH, administrateur | Prête |
 | Déposer, consulter, modifier et supprimer une demande | Prête |
 | Consulter son solde | Prête |
-| Accepter ou refuser une demande (RH), mise à jour du solde | À faire |
-| Demandes de l'équipe (responsable) et historique des décisions | À faire |
+| Vérifier que les jours demandés ne dépassent pas le solde | Prête |
+| Accepter ou refuser une demande (RH), mise à jour du solde et de l'historique | Prête |
+| Demandes de l'équipe (responsable) | À faire |
 | Gérer les comptes et les rôles (administrateur) | À faire |
 
 ## Organisation du dépôt
