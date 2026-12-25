@@ -1,0 +1,52 @@
+name: CI M207
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Laravel
+    # Cette machine contient déjà PHP 8.3 et Composer
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+      - name: Afficher la version de PHP
+        run: php --version
+      - name: Installer les dépendances
+        run: composer install --no-interaction --prefer-dist
+      - name: Préparer la configuration
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Exécuter les tests
+        run: php artisan test
+
+  frontend:
+    name: React
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+      - name: Installer Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Installer les dépendances
+        run: npm ci --ignore-scripts
+      - name: Exécuter les tests
+        run: npm test
+      - name: Construire l'application
+        run: npm run build

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 
@@ -43,6 +45,21 @@ class Employee extends Authenticatable
         return [
             'password' => 'hashed',
         ];
+    }
+
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class, 'id_service', 'id_service');
+    }
+
+    public function typeEmploye(): BelongsTo
+    {
+        return $this->belongsTo(TypeEmploye::class, 'id_type_emp', 'id_type_emp');
+    }
+
+    public function soldes(): HasMany
+    {
+        return $this->hasMany(SoldeConge::class, 'cin_employe', 'cin');
     }
 
     public function toApiProfile(): array

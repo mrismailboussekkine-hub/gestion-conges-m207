@@ -11,4 +11,6 @@ class TypeConge extends Model
     protected $primaryKey = 'id_type';
 
     protected $fillable = ['libelle_type', 'description', 'prix_type'];
+
+    protected $casts = ['prix_type' => 'float'];
 }
