@@ -11,6 +11,11 @@ export default function Sidebar({ employee, page, onNavigate, onLogout }) {
     <aside className="sidebar">
       <p className="brand">GestCongés</p>
       <nav>
+        {employee.role === 'rh' && (
+          <button className={page === 'rh' ? 'active' : ''} onClick={() => onNavigate('rh')}>
+            Espace RH
+          </button>
+        )}
         <button className={page === 'dashboard' ? 'active' : ''} onClick={() => onNavigate('dashboard')}>
           Tableau de bord
         </button>
