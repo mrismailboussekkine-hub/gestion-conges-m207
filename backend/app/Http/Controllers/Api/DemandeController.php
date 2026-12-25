@@ -7,6 +7,7 @@ use App\Models\Conge;
 use App\Models\Employee;
 use App\Models\HistoriqueConge;
 use App\Models\SoldeConge;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -215,6 +216,20 @@ class DemandeController extends Controller
         $demande->date_fin = $data['date_fin'];
         $demande->motif = $data['motif'] ?? null;
         $demande->nbj_dem = Conge::nombreDeJours($data['date_debut'], $data['date_fin']);
+
+        // Deux demandes du même employé ne peuvent pas avoir les mêmes jours
+        $autre = Conge::where('cin_employe', $demande->cin_employe)
+            ->where('id_demande', '!=', $demande->id_demande ?? 0)
+            ->whereIn('statut', ['En attente', 'Acceptée'])
+            ->where('date_debut', '<=', $demande->date_fin)
+            ->where('date_fin', '>=', $demande->date_debut)
+            ->first();
+        if ($autre) {
+            $debut = Carbon::parse($autre->date_debut)->format('d/m/Y');
+            $fin = Carbon::parse($autre->date_fin)->format('d/m/Y');
+
+            return response()->json(['message' => "Vous avez déjà une demande du $debut au $fin."], 422);
+        }
 
         if ($erreur = SoldeConge::erreur($demande, true)) {
             return response()->json(['message' => $erreur], 422);
