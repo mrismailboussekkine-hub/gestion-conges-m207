@@ -20,7 +20,17 @@ async function request(method, route, body) {
     throw new Error('Le serveur ne répond pas. Vérifiez que Laravel est démarré.');
   }
 
-  const data = await response.json();
+  // Session coupée, par exemple après un changement de mot de passe
+  if (response.status === 401 && token) {
+    localStorage.removeItem('token');
+    throw new Error('Votre session est terminée. Actualisez la page pour vous reconnecter.');
+  }
+
+  // Si le serveur n'envoie pas du JSON, on affiche un message clair
+  const data = await response.json().catch(() => null);
+  if (!data) {
+    throw new Error('Le serveur a répondu avec une erreur. Réessayez plus tard.');
+  }
   if (!response.ok) {
     // Si plusieurs champs sont faux, Laravel envoie un message pour chacun dans "errors"
     const messages = data.errors ? Object.values(data.errors).flat() : [data.message];

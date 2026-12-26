@@ -23,6 +23,10 @@ export default function LeaveRequest({ request, types, soldes, onSubmit, onCance
       setError('La date de fin ne peut pas être avant la date de début.');
       return;
     }
+    if (file && file.size > 2 * 1024 * 1024) {
+      setError('Le justificatif ne doit pas dépasser 2 Mo.');
+      return;
+    }
 
     const formData = new FormData();
     formData.append('id_type', type);
