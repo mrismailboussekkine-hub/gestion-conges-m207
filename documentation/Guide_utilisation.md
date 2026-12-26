@@ -59,7 +59,7 @@ Le solde diminue après une acceptation. Les onglets Acceptées et Refusées ser
 | Types d'employé | Choisir le nombre de jours de congé par mois |
 | Soldes | Corriger un solde, ou créer les soldes d'une nouvelle année |
 
-**Au début de chaque année** : ouvrir l'onglet **Soldes**, vérifier l'année, puis cliquer sur **Créer les soldes**. Chaque employé reçoit ses jours par mois x 12.
+Les soldes de l'année en cours et de l'année suivante sont créés automatiquement : chaque employé reçoit ses jours par mois x 12. Pour une année plus loin, écrire l'année puis cliquer sur **Créer les soldes**.
 
 ![Soldes](captures/6_soldes.png)
 
@@ -69,5 +69,5 @@ Le solde diminue après une acceptation. Les onglets Acceptées et Refusées ser
 |---|---|
 | Le serveur ne répond pas. | Démarrer Laravel (`php artisan serve`) et MySQL |
 | Solde insuffisant pour 2027. | Choisir moins de jours, ou supprimer une demande en attente |
-| Il n'y a pas de solde pour l'année 2028. | L'administrateur doit créer les soldes de cette année |
+| Il n'y a pas de solde pour l'année 2030. | L'année est trop loin : l'administrateur peut créer les soldes de cette année |
 | Vous avez déjà une demande du ... au ... | Choisir d'autres dates, ou modifier l'ancienne demande |

@@ -80,6 +80,17 @@ class SoldeConge extends Model
         return $total;
     }
 
+    // L'année en cours et la suivante ont toujours un solde, pour tous les employés
+    public static function preparerAnnees(): void
+    {
+        foreach ([now()->year, now()->year + 1] as $annee) {
+            $dejaCrees = self::where('annee', $annee)->pluck('cin_employe');
+            foreach (Employee::with('typeEmploye')->whereNotIn('cin', $dejaCrees)->get() as $employe) {
+                self::creerPour($employe, $annee);
+            }
+        }
+    }
+
     public static function trouver(Conge $demande, int $annee): ?self
     {
         return self::where('cin_employe', $demande->cin_employe)
@@ -91,6 +102,8 @@ class SoldeConge extends Model
     // Renvoie un message si le solde ne suffit pas, sinon null
     public static function erreur(Conge $demande, bool $compterEnAttente): ?string
     {
+        self::preparerAnnees();
+
         if (! self::estLimite($demande->id_type)) {
             return null;
         }

@@ -14,6 +14,8 @@ class SoldeEmployeController extends Controller
 {
     public function index(): JsonResponse
     {
+        SoldeConge::preparerAnnees();
+
         $soldes = SoldeConge::with(['employe', 'typeConge'])->orderByDesc('annee')->orderBy('cin_employe')->get();
 
         return response()->json($soldes->map(fn ($solde) => [
