@@ -39,7 +39,7 @@ class AdminApiTest extends TestCase
 
     public function test_les_routes_admin_sont_interdites_aux_autres(): void
     {
-        foreach (['AA111111', 'AA555555', 'AA666666'] as $cin) {
+        foreach (['AA111111', 'AA222222', 'AA555555'] as $cin) {
             $this->connecter($cin);
             foreach (['employes', 'services', 'types-employes', 'soldes-employes'] as $route) {
                 $this->getJson("/api/$route")->assertForbidden();
@@ -60,6 +60,20 @@ class AdminApiTest extends TestCase
         $this->assertNotSame('secret1', $sara->password);
         $this->assertSame(24.0, $sara->soldes()->where('annee', 2027)->first()->nbj);
         $this->postJson('/api/login', ['login' => 'sara.test', 'password' => 'secret1'])->assertOk();
+    }
+
+    public function test_l_administrateur_ajoute_chaque_role(): void
+    {
+        $roles = [['employe', 'non'], ['employe', 'oui'], ['rh', 'non'], ['admin', 'non']];
+        foreach ($roles as $i => [$role, $responsable]) {
+            $this->connecter('AA666666');
+            $this->postJson('/api/employes', [
+                ...$this->employe, 'cin' => "BB00000$i", 'login' => "compte$i", 'role' => $role, 'responsable' => $responsable,
+            ])->assertCreated();
+            $this->postJson('/api/login', ['login' => "compte$i", 'password' => 'secret1'])->assertOk()
+                ->assertJsonPath('employee.role', $role)
+                ->assertJsonPath('employee.responsable', $responsable);
+        }
     }
 
     public function test_cin_et_identifiant_uniques(): void

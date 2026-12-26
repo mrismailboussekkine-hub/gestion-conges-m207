@@ -30,6 +30,7 @@ On ne teste jamais directement en production : une erreur bloquerait les employ�
 | `backend/.env` | `APP_DEBUG` | `false` |
 | `backend/.env` | `APP_KEY` | générée par `php artisan key:generate` |
 | `backend/.env` | `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | base de production |
+| `backend/.env` | `COMPTES_PASSWORD`, `ISMAIL_PASSWORD` | mots de passe des comptes, obligatoires en production |
 | `frontend/.env` | `VITE_API_URL` | adresse de l'API en production |
 
 ## 3. Les étapes

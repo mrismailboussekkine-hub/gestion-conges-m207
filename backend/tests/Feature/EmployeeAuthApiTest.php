@@ -38,6 +38,29 @@ class EmployeeAuthApiTest extends TestCase
             ->assertJsonPath('message', 'Identifiant ou mot de passe incorrect.');
     }
 
+    public function test_ismail_est_administrateur_et_responsable(): void
+    {
+        $this->postJson('/api/login', ['login' => 'ismail.boussekkine', 'password' => '12345678'])
+            ->assertOk()
+            ->assertJsonPath('employee.role', 'admin')
+            ->assertJsonPath('employee.responsable', 'oui');
+    }
+
+    public function test_connexion_bloquee_une_minute_apres_cinq_erreurs(): void
+    {
+        $faux = ['login' => 'oumaima.hamdach', 'password' => 'faux'];
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/login', $faux)->assertUnauthorized();
+        }
+
+        // Même le bon mot de passe doit attendre. Les autres comptes ne sont pas bloqués.
+        $this->postJson('/api/login', [...$faux, 'password' => '123456'])->assertTooManyRequests();
+        $this->connecter('aya.alalou');
+
+        $this->travel(61)->seconds();
+        $this->connecter('oumaima.hamdach');
+    }
+
     public function test_connexion_refusee_si_le_compte_n_existe_pas(): void
     {
         $this->postJson('/api/login', ['login' => 'inconnu', 'password' => '123456'])

@@ -73,6 +73,8 @@ Réponse 200 :
 }
 ```
 
+Après 5 mots de passe faux, le compte attend une minute : réponse 429, « Trop d'essais. Réessayez dans 60 secondes. »
+
 Réponse 401 si le login ou le mot de passe est faux :
 
 ```json
