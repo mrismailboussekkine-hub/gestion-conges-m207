@@ -26,7 +26,7 @@ Compte de test : `oumaima.hamdach` avec le mot de passe `123456`.
 | `src/statuts.js` | Les statuts et leur couleur |
 | `src/dates.js` | Format des dates et calcul de la durée |
 | `src/components/Login.jsx` | Page de connexion |
-| `src/components/Sidebar.jsx` | Menu et déconnexion |
+| `src/components/Menu.jsx` | Menu et déconnexion |
 | `src/components/Dashboard.jsx` | Solde, compteurs et liste des demandes |
 | `src/components/YearStrip.jsx` | Les congés placés sur l'année |
 | `src/components/LeaveRequest.jsx` | Formulaire pour créer ou modifier une demande |
@@ -44,4 +44,4 @@ Compte de test : `oumaima.hamdach` avec le mot de passe `123456`.
 
 La durée compte tous les jours, samedi et dimanche compris. Pour changer cette règle, modifier `nombreDeJours` dans `src/dates.js` et `valider` dans `DemandeController.php`.
 
-La police Schibsted Grotesk est libre (licence OFL).
+La police Source Sans 3 est libre (licence OFL).

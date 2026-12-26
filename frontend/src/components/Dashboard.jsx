@@ -29,10 +29,10 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
           {soldes.filter(s => s.annee === annee).map(s => (
             <div key={s.id_type}>
               <p className="balance">
-                Solde {s.libelle_type.toLowerCase()} {annee} : <strong>{ecrireJours(s.nbj)}</strong>
-                {s.en_attente > 0 && <>, dont {s.en_attente} en attente</>}
+                {s.libelle_type} {annee} : il vous reste <strong>{ecrireJours(s.nbj)}</strong>
+                {s.en_attente > 0 && <>, dont {s.en_attente} en attente de réponse</>}.
               </p>
-              <p className="balance-detail">Acquis : {ecrireJours(s.acquis)}. Pris : {ecrireJours(s.pris)}.</p>
+              <p className="balance-detail">{ecrireJours(s.acquis)} acquis, {ecrireJours(s.pris)} pris.</p>
             </div>
           ))}
         </div>
@@ -49,11 +49,11 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
       )}
       <YearStrip requests={requests} annee={annee} />
 
-      <dl className="counts">
+      <dl className="counts legend">
         <div><dt>Demandes déposées</dt><dd>{requests.length}</dd></div>
-        <div><dt>En attente</dt><dd>{count(EN_ATTENTE)}</dd></div>
-        <div><dt>Acceptées</dt><dd>{count('Acceptée')}</dd></div>
-        <div><dt>Refusées</dt><dd>{count('Refusée')}</dd></div>
+        <div className="pending"><dt>En attente</dt><dd>{count(EN_ATTENTE)}</dd></div>
+        <div className="accepted"><dt>Acceptées</dt><dd>{count('Acceptée')}</dd></div>
+        <div className="refused"><dt>Refusées</dt><dd>{count('Refusée')}</dd></div>
       </dl>
 
       <section>
@@ -63,7 +63,7 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
         ) : (
           <>
             <div className="table-scroll">
-              <table>
+              <table className="my-requests">
                 <thead>
                   <tr><th>Type</th><th>Du</th><th>Au</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
                 </thead>
@@ -71,9 +71,9 @@ export default function Dashboard({ employee, requests, soldes, message, error, 
                   {requests.map(r => (
                     <tr key={r.id_demande}>
                       <td>{r.libelle_type}</td>
-                      <td>{formatDate(r.date_debut)}</td>
-                      <td>{formatDate(r.date_fin)}</td>
-                      <td>{ecrireJours(r.nbj_dem)}</td>
+                      <td data-label="Du">{formatDate(r.date_debut)}</td>
+                      <td data-label="Au">{formatDate(r.date_fin)}</td>
+                      <td data-label="Durée">{ecrireJours(r.nbj_dem)}</td>
                       <td>
                         <span className={'status ' + classesStatut[r.statut]}>{r.statut}</span>
                         {r.date_decision && (

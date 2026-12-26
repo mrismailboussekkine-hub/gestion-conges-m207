@@ -30,7 +30,7 @@ export default function Login({ onLogin }) {
 
   return (
     <div className="login">
-      <div className="login-calendar" aria-hidden="true">
+      <div className="calendar" aria-hidden="true">
         <p>Janvier 2027</p>
         <div className="month">
           {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((lettre, i) => <span key={i} className="day-name">{lettre}</span>)}
@@ -41,37 +41,36 @@ export default function Login({ onLogin }) {
         </div>
       </div>
 
-      <div className="login-side">
-        <form className="login-form" onSubmit={handleSubmit} noValidate>
-          <h1>GestCongés</h1>
-          <p className="lead">Connectez-vous pour demander un congé ou suivre vos demandes.</p>
+      <form className="login-form" onSubmit={handleSubmit} noValidate>
+        <h1>GestCongés</h1>
+        <p className="lead">Connectez-vous pour demander un congé ou suivre vos demandes.</p>
 
-          <label htmlFor="identifiant">Identifiant</label>
-          <input
-            id="identifiant"
-            type="text"
-            autoComplete="username"
-            placeholder="prenom.nom"
-            value={identifiant}
-            onChange={e => setIdentifiant(e.target.value)}
-          />
+        <label htmlFor="identifiant">Identifiant</label>
+        <input
+          id="identifiant"
+          type="text"
+          autoComplete="username"
+          placeholder="prenom.nom"
+          value={identifiant}
+          onChange={e => setIdentifiant(e.target.value)}
+        />
 
-          <label htmlFor="password">Mot de passe</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-          />
+        <label htmlFor="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+        />
 
-          {error && <p className="error" role="alert">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
 
-          <button className="button" type="submit" disabled={sending}>
-            {sending ? 'Connexion en cours' : 'Se connecter'}
-          </button>
-        </form>
-      </div>
+        <button className="button" type="submit" disabled={sending}>
+          {sending ? 'Connexion en cours' : 'Se connecter'}
+        </button>
+        <p className="note">Mot de passe oublié ? Demandez-en un nouveau à l'administrateur.</p>
+      </form>
     </div>
   );
 }

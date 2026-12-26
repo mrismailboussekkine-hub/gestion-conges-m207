@@ -4,7 +4,7 @@ Pour installer l'application, voir le [README](../README.md#installation). Les c
 
 ## Se connecter
 
-Ouvrir `http://localhost:5173`, écrire son identifiant et son mot de passe, puis cliquer sur **Se connecter**. Le menu à gauche change selon le rôle.
+Ouvrir `http://localhost:5173`, écrire son identifiant et son mot de passe, puis cliquer sur **Se connecter**. Le menu en haut change selon le rôle.
 
 ## Employé
 

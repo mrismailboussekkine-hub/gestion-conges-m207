@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Login from './components/Login.jsx';
-import Sidebar from './components/Sidebar.jsx';
+import Menu from './components/Menu.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import LeaveRequest from './components/LeaveRequest.jsx';
 import RhRequests from './components/RhRequests.jsx';
@@ -103,7 +103,7 @@ export default function App() {
 
   return (
     <div className="layout">
-      <Sidebar employee={employee} page={page} onNavigate={goTo} onLogout={handleLogout} />
+      <Menu employee={employee} page={page} onNavigate={goTo} onLogout={handleLogout} />
       <main className="content">
         {page === 'dashboard' && (
           <Dashboard
