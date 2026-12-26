@@ -20,7 +20,7 @@ On ne teste jamais directement en production : une erreur bloquerait les employ�
 - [ ] La base de production est sauvegardée
 - [ ] Mme BAKHT SAIDA a validé la version
 
-**Le serveur doit avoir :** PHP 8.2 ou plus, Composer, Node.js, MySQL avec InnoDB, et un serveur web (Apache ou Nginx).
+**Le serveur doit avoir :** PHP 8.3 ou plus, Composer, Node.js, MySQL avec InnoDB, et un serveur web (Apache ou Nginx).
 
 **Variables à préparer :**
 
