@@ -6,8 +6,12 @@ import { choisirAnnee, ecrireJours, formatDate } from '../dates.js';
 export default function Dashboard({ employee, requests, soldes, message, error, onNew, onEdit, onDelete }) {
   const [toDelete, setToDelete] = useState(null);
 
-  const annees = [...new Set(soldes.map(s => s.annee))];
-  const [annee, setAnnee] = useState(choisirAnnee(annees, new Date().getFullYear()));
+  const anneeEnCours = new Date().getFullYear();
+  const anneesDemandes = requests.map(r => Number(r.date_debut.slice(0, 4)));
+  const annees = [...new Set([...soldes.map(s => s.annee), ...anneesDemandes])].sort((a, b) => b - a);
+
+  // Au départ : l'année de la prochaine demande, sinon l'année en cours
+  const [annee, setAnnee] = useState(choisirAnnee(anneesDemandes.filter(a => a >= anneeEnCours), anneeEnCours));
 
   function count(statut) {
     return requests.filter(r => r.statut === statut).length;

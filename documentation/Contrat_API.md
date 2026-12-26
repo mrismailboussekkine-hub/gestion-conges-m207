@@ -176,6 +176,7 @@ Réponse 422 si un champ est faux :
 - Un type de congé est limité s'il existe dans la table `solde_conge`. Dans les données de test : Annuel. Maladie et Exceptionnel ne sont pas limités.
 - Jours disponibles = solde de l'année moins les jours des autres demandes « En attente ».
 - Une demande qui passe d'une année à l'autre est comptée sur les deux années.
+- L'année en cours et la suivante ont toujours un solde : Laravel le crée tout seul (`nb_par_mois` x 12). Pour une année plus loin, l'administrateur crée les soldes.
 - Le solde diminue quand le RH accepte. Un refus ne le change pas.
 
 ## 8. Accepter ou refuser

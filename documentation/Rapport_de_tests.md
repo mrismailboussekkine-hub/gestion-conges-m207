@@ -4,7 +4,7 @@
 |---|---|
 | Date | 25/12/2026 |
 | Version | `main`, avant la version 1.0.0 |
-| Tests Laravel | 51 tests, tous réussis |
+| Tests Laravel | 53 tests, tous réussis |
 | Tests React | 5 tests, tous réussis |
 | Intégration continue | GitHub Actions, Pull Request #17 : Laravel et React réussis |
 | Tests dans le navigateur | Chrome, avec Laravel et MySQL (MariaDB) |
@@ -57,6 +57,7 @@ Ces résultats viennent de tests automatiques. La vérification à la main est �
 | On pouvait demander deux fois les mêmes jours | Contrôle des dates dans Laravel |
 | Avec Xdebug, l'envoi d'une demande donnait une erreur 500 (trouvé par la CI) | Comparaison directe des deux dates |
 | Après la création des soldes 2028, le tableau de bord affichait 2028 | L'année en cours ou la prochaine est affichée, avec un choix d'année |
+| Une demande pour décembre 2026 était refusée : « Il n'y a pas de solde pour l'année 2026. » | Laravel crée le solde de l'année en cours et de la suivante |
 
 ## Relancer les tests
 

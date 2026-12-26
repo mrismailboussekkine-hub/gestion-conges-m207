@@ -26,6 +26,12 @@ class AdminApiTest extends TestCase
         'id_type_emp' => 1,
     ];
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->travelTo('2026-12-26 10:00:00');
+    }
+
     private function connecter(string $cin = 'AA444444'): void
     {
         Sanctum::actingAs(Employee::find($cin));

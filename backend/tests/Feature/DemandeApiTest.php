@@ -24,6 +24,12 @@ class DemandeApiTest extends TestCase
         'motif' => 'Test',
     ];
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->travelTo('2026-12-26 10:00:00');
+    }
+
     private function connecter(string $cin): void
     {
         Sanctum::actingAs(Employee::find($cin));

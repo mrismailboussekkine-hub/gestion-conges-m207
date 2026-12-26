@@ -13,6 +13,12 @@ export default function LeaveRequest({ request, types, soldes, onSubmit, onCance
 
   const datesValides = start && end && end >= start;
 
+  // On affiche le solde des années choisies. Sans date : l'année en cours.
+  const anneeDebut = start ? Number(start.slice(0, 4)) : new Date().getFullYear();
+  const anneeFin = datesValides ? Number(end.slice(0, 4)) : anneeDebut;
+  const soldesDuType = soldes.filter(s => s.id_type === Number(type));
+  const soldesChoisis = soldesDuType.filter(s => s.annee >= anneeDebut && s.annee <= anneeFin);
+
   async function handleSubmit(event) {
     event.preventDefault();
     if (!start || !end) {
@@ -58,13 +64,16 @@ export default function LeaveRequest({ request, types, soldes, onSubmit, onCance
         <select id="type" value={type} onChange={e => setType(e.target.value)}>
           {types.map(t => <option key={t.id_type} value={t.id_type}>{t.libelle_type}</option>)}
         </select>
-        {soldes.filter(s => s.id_type === Number(type)).map(s => (
+        {soldesChoisis.map(s => (
           <p key={s.annee} className="note">
             Solde {s.annee} : {ecrireJours(s.nbj)}
             {s.en_attente > 0 && <>, dont {s.en_attente} en attente{request && ' (avec cette demande)'}</>}.
             {!request && <> Vous pouvez demander {ecrireJours(Math.max(s.nbj - s.en_attente, 0))}.</>}
           </p>
         ))}
+        {soldesDuType.length > 0 && soldesChoisis.length === 0 && (
+          <p className="note">Pas de solde pour {anneeDebut}. L'administrateur peut le créer.</p>
+        )}
 
         <div className="dates">
           <div>

@@ -17,6 +17,12 @@ class DecisionApiTest extends TestCase
 
     protected $seed = true;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->travelTo('2026-12-26 10:00:00');
+    }
+
     private function connecter(string $cin): void
     {
         Sanctum::actingAs(Employee::find($cin));
@@ -56,18 +62,36 @@ class DecisionApiTest extends TestCase
     public function test_conge_sur_deux_annees(): void
     {
         $this->connecter('AA111111');
-        $dates = ['2026-12-31', '2027-01-05'];
-
-        $this->demander(...$dates)->assertUnprocessable()
-            ->assertJsonPath('message', "Il n'y a pas de solde pour l'année 2026.");
-
         SoldeConge::create(['cin_employe' => 'AA111111', 'id_type' => 1, 'annee' => 2026, 'nbj' => 1]);
-        $id = $this->demander(...$dates)->assertCreated()->json('demande.id_demande');
+        $id = $this->demander('2026-12-31', '2027-01-05')->assertCreated()->json('demande.id_demande');
 
         $this->connecter('AA555555');
         $this->patchJson("/api/demandes/$id/decision", ['decision' => 'Acceptée'])->assertOk();
         $this->assertSame(8.0, $this->solde('AA111111'));
-        $this->assertEquals(0, SoldeConge::where('annee', 2026)->value('nbj'));
+        $this->assertEquals(0, SoldeConge::where('annee', 2026)->where('cin_employe', 'AA111111')->value('nbj'));
+    }
+
+    public function test_l_annee_en_cours_a_toujours_un_solde(): void
+    {
+        $this->connecter('AA111111');
+        $this->demander('2026-12-29', '2026-12-30')->assertCreated();
+
+        // Deux ans plus tard, sans aucune action de l'administrateur
+        $this->travelTo('2028-03-01 10:00:00');
+        $this->getJson('/api/soldes-conges')->assertOk()
+            ->assertJsonPath('0.annee', 2029)
+            ->assertJsonPath('1.annee', 2028)
+            ->assertJsonPath('1.nbj', 18);
+        $this->demander('2028-04-03', '2028-04-05')->assertCreated();
+        $this->assertSame(6, SoldeConge::where('annee', 2028)->count());
+    }
+
+    public function test_une_annee_trop_loin_n_a_pas_de_solde(): void
+    {
+        $this->connecter('AA111111');
+
+        $this->demander('2030-01-07', '2030-01-08')->assertUnprocessable()
+            ->assertJsonPath('message', "Il n'y a pas de solde pour l'année 2030.");
     }
 
     public function test_un_conge_maladie_ne_change_pas_le_solde(): void

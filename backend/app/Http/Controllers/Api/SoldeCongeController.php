@@ -12,6 +12,8 @@ class SoldeCongeController extends Controller
     // Soldes de l'employé connecté : une ligne par type de congé, l'année la plus récente en premier
     public function index(Request $request): JsonResponse
     {
+        SoldeConge::preparerAnnees();
+
         $soldes = SoldeConge::with('typeConge')
             ->where('cin_employe', $request->user()->cin)
             ->orderByDesc('annee')
