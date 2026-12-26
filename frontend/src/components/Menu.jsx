@@ -19,11 +19,11 @@ function pagesDe(employee) {
   return pages;
 }
 
-export default function Sidebar({ employee, page, onNavigate, onLogout }) {
+export default function Menu({ employee, page, onNavigate, onLogout }) {
   const isManager = employee.role === 'employe' && employee.responsable === 'oui';
 
   return (
-    <aside className="sidebar">
+    <header className="topbar">
       <p className="brand">GestCongés</p>
       <nav>
         {pagesDe(employee).map(([nom, texte]) => (
@@ -39,6 +39,6 @@ export default function Sidebar({ employee, page, onNavigate, onLogout }) {
         </p>
         <button onClick={onLogout}>Déconnexion</button>
       </div>
-    </aside>
+    </header>
   );
 }

@@ -132,7 +132,7 @@ export default function RhRequests({ employee, canDecide = false }) {
                               <label htmlFor="comment">Commentaire (facultatif)</label>
                               <textarea id="comment" rows="2" maxLength="500" value={comment} onChange={e => setComment(e.target.value)} />
                               <div className="actions">
-                                <button className="button" disabled={sending} onClick={() => decide('Acceptée')}>Accepter</button>
+                                <button className="button accept" disabled={sending} onClick={() => decide('Acceptée')}>Accepter</button>
                                 <button className="button refuse" disabled={sending} onClick={() => decide('Refusée')}>Refuser</button>
                               </div>
                             </>
