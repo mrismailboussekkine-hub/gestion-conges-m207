@@ -7,6 +7,7 @@ use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AuthController extends Controller
 {
@@ -20,14 +21,25 @@ class AuthController extends Controller
             'password.required' => 'Le mot de passe est obligatoire.',
         ]);
 
+        // Après 5 mots de passe faux, le compte attend une minute
+        $essais = 'login:'.strtolower($data['login']);
+        if (RateLimiter::tooManyAttempts($essais, 5)) {
+            return response()->json([
+                'message' => 'Trop d\'essais. Réessayez dans '.RateLimiter::availableIn($essais).' secondes.',
+            ], 429);
+        }
+
         $employee = Employee::where('login', $data['login'])->first();
 
         if (! $employee || ! Hash::check($data['password'], $employee->password)) {
+            RateLimiter::hit($essais, 60);
+
             return response()->json([
                 'message' => 'Identifiant ou mot de passe incorrect.',
             ], 401);
         }
 
+        RateLimiter::clear($essais);
         $token = $employee->createToken('auth_token')->plainTextToken;
 
         return response()->json([

@@ -68,6 +68,7 @@ Les soldes de l'année en cours et de l'année suivante sont créés automatique
 | Message | Solution |
 |---|---|
 | Le serveur ne répond pas. | Démarrer Laravel (`php artisan serve`) et MySQL |
+| Trop d'essais. Réessayez dans 60 secondes. | Attendre une minute. Mot de passe oublié : l'administrateur en donne un nouveau |
 | Solde insuffisant pour 2027. | Choisir moins de jours, ou supprimer une demande en attente |
 | Il n'y a pas de solde pour l'année 2030. | L'année est trop loin : l'administrateur peut créer les soldes de cette année |
 | Vous avez déjà une demande du ... au ... | Choisir d'autres dates, ou modifier l'ancienne demande |

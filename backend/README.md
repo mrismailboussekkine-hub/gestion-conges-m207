@@ -23,12 +23,12 @@ Pour recommencer avec une base propre : `php artisan migrate:fresh --seed`
 
 ## Comptes de test
 
-Mot de passe de tous les comptes : `123456`
+Mot de passe : `123456`, sauf pour `ismail.boussekkine` : `12345678`. Ces comptes servent seulement sur nos PC. En production, les mots de passe sont dans `COMPTES_PASSWORD` et `ISMAIL_PASSWORD`.
 
 | Login | Rôle |
 |---|---|
 | `oumaima.hamdach` | employe |
-| `ismail.bouskine` | employe, avec responsable = oui |
+| `ismail.boussekkine` | admin, avec responsable = oui |
 | `meryem.arjaoui` | rh |
 | `anas.rhazali` | admin |
 

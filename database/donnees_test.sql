@@ -1,5 +1,5 @@
 -- Projet M207 - Données de test
--- À lancer après la création des tables. Mot de passe de tous les comptes : 123456
+-- À lancer après la création des tables. Mot de passe : 123456, et 12345678 pour ismail.boussekkine
 USE gestion_conges;
 SET NAMES utf8mb4;
 
@@ -32,7 +32,7 @@ INSERT INTO employe (cin, nom, prenom, responsable, login, password, adresse, da
 ('AA333333', 'Haoun', 'Youssra', 'non', 'youssra.haoun', '$2y$10$iPztKS.gNQOn6H4/T7Iw..19dph9bVi/vzEeyJJEuiTdNuzDz5SVK', 'Casablanca', '2004-01-01', '2026-12-23', 'Siege', 'employe', 1, 2),
 ('AA444444', 'Rhazali', 'Anas', 'non', 'anas.rhazali', '$2y$10$iPztKS.gNQOn6H4/T7Iw..19dph9bVi/vzEeyJJEuiTdNuzDz5SVK', 'Casablanca', '2004-01-01', '2026-12-23', 'Siege', 'admin', 1, 2),
 ('AA555555', 'Arjaoui', 'Meryem', 'non', 'meryem.arjaoui', '$2y$10$iPztKS.gNQOn6H4/T7Iw..19dph9bVi/vzEeyJJEuiTdNuzDz5SVK', 'Casablanca', '2004-01-01', '2026-12-23', 'Siege', 'rh', 2, 2),
-('AA666666', 'Bouskine', 'Ismail', 'oui', 'ismail.bouskine', '$2y$10$iPztKS.gNQOn6H4/T7Iw..19dph9bVi/vzEeyJJEuiTdNuzDz5SVK', 'Casablanca', '2004-01-01', '2026-12-23', 'Siege', 'employe', 1, 1);
+('AA666666', 'Boussekkine', 'Ismail', 'oui', 'ismail.boussekkine', '$2y$10$2Y9gvDO.9rk4U5x0WC9Itu0okV1FyT3M7/1C5Vs/ZHuh.spboLIRC', 'Casablanca', '2004-01-01', '2026-12-23', 'Siege', 'admin', 1, 1);
 
 INSERT INTO conge (id_demande, nbj_dem, date_debut, date_fin, motif, statut, cin_employe, id_type) VALUES
 (1, 5, '2027-01-11', '2027-01-15', 'Voyage en famille', 'Acceptée', 'AA111111', 1),

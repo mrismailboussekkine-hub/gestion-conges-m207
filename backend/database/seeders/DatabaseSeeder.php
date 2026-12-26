@@ -5,12 +5,23 @@ namespace Database\Seeders;
 use App\Models\Employee;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
-    // Mêmes données que database/donnees_test.sql. Mot de passe : 123456
+    // Mêmes données que database/donnees_test.sql. Les mots de passe sont dans config/comptes.php
     public function run(): void
     {
+        // Les données sont ajoutées une seule fois
+        if (Employee::exists()) {
+            return;
+        }
+
+        $motsDePasse = config('comptes');
+        if (app()->isProduction() && (! $motsDePasse['equipe'] || ! $motsDePasse['ismail'])) {
+            throw new RuntimeException('En production, il faut choisir COMPTES_PASSWORD et ISMAIL_PASSWORD.');
+        }
+
         DB::table('service')->insert([
             ['id_service' => 1, 'nom_service' => 'Informatique', 'fonctionnalite' => 'Développement'],
             ['id_service' => 2, 'nom_service' => 'Ressources humaines', 'fonctionnalite' => 'Gestion du personnel'],
@@ -33,7 +44,7 @@ class DatabaseSeeder extends Seeder
             ['AA333333', 'Haoun', 'Youssra', 'non', 'youssra.haoun', 'employe', 1, 2],
             ['AA444444', 'Rhazali', 'Anas', 'non', 'anas.rhazali', 'admin', 1, 2],
             ['AA555555', 'Arjaoui', 'Meryem', 'non', 'meryem.arjaoui', 'rh', 2, 2],
-            ['AA666666', 'Bouskine', 'Ismail', 'oui', 'ismail.bouskine', 'employe', 1, 1],
+            ['AA666666', 'Boussekkine', 'Ismail', 'oui', 'ismail.boussekkine', 'admin', 1, 1],
         ];
 
         foreach ($employes as [$cin, $nom, $prenom, $responsable, $login, $role, $service, $type]) {
@@ -43,7 +54,9 @@ class DatabaseSeeder extends Seeder
                 'prenom' => $prenom,
                 'responsable' => $responsable,
                 'login' => $login,
-                'password' => '123456',
+                'password' => $login === 'ismail.boussekkine'
+                    ? ($motsDePasse['ismail'] ?? '12345678')
+                    : ($motsDePasse['equipe'] ?? '123456'),
                 'adresse' => 'Casablanca',
                 'date_naiss' => '2004-01-01',
                 'date_deb' => '2026-12-23',
